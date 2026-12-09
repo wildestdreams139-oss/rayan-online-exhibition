@@ -8,6 +8,52 @@
 <title>RAYAN — Same Kid, Different World · Expanded Museum Edition</title>
 <meta content="RAYAN — a bilingual private online exhibition of illustration, art-history reinterpretation, photographic studies and after-hours rooms." name="description"/>
 <link href="assets/styles.css" rel="stylesheet"/><link href="assets/v6.css?v=20260929c" rel="stylesheet"/>
+<style id="immersiveStyles">
+/* V8 — immersive gallery, independent of existing collection */
+#immersiveMuseum{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;background:#16191a;color:#f0ebe1;overflow:auto;box-sizing:border-box;font-family:inherit;z-index:9999}
+#immersiveMuseum::backdrop{background:#101112}
+#immersiveMuseum *{box-sizing:border-box}
+#immersiveMuseum button,#immersiveMuseum select{font:inherit;color:inherit;background:#242728;border:1px solid #74736b;border-radius:2px;padding:.65rem .9rem;cursor:pointer;min-height:42px;touch-action:manipulation}
+#immersiveMuseum button:disabled{opacity:.35;cursor:default}
+#immersiveMuseum button:focus-visible,#immersiveMuseum select:focus-visible{outline:2px solid #c8b681;outline-offset:3px}
+#immersiveMuseum .im-shell{min-height:100%;display:flex;flex-direction:column;gap:0}
+#immersiveMuseum .im-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,4vw,54px);border-bottom:1px solid #464642;background:#171a1b}
+#immersiveMuseum .im-brand{font-size:11px;letter-spacing:.18em;color:#d1c3a5}
+#immersiveMuseum .im-title{font-size:clamp(18px,3vw,32px);font-weight:400;letter-spacing:.025em;margin:.2rem 0 0;line-height:1.15;color:#f1ede4}
+#immersiveMuseum .im-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#immersiveMuseum select{max-width:240px;font-size:12px}
+#immersiveMuseum .im-stage{--wall:#ddd2bc;--side:#aaa08f;--floor:#69513b;--frame:#302d27;--ink:#322e29;--light:rgba(255,251,218,.72);--trim:#a59a82;position:relative;isolation:isolate;flex:1;min-height:470px;display:grid;grid-template-columns:minmax(24px,13%) minmax(0,1fr) minmax(24px,13%);grid-template-rows:42px minmax(360px,1fr) 100px;overflow:hidden;background:var(--side)}
+#immersiveMuseum .im-stage[data-theme=ink]{--wall:#d8d1bc;--side:#776650;--floor:#40352c;--frame:#402e21;--trim:#78644b}
+#immersiveMuseum .im-stage[data-theme=classic]{--wall:#64373b;--side:#3e2023;--floor:#3b291d;--frame:#bda16a;--ink:#f7e7ce;--light:rgba(255,218,155,.26);--trim:#95734c}
+#immersiveMuseum .im-stage[data-theme=modern]{--wall:#c6c8c5;--side:#838a8b;--floor:#666b6a;--frame:#25282b;--trim:#969b9b}
+#immersiveMuseum .im-stage[data-theme=star]{--wall:#282321;--side:#150e11;--floor:#352022;--frame:#bba06a;--ink:#f5e6c9;--light:rgba(255,218,155,.25);--trim:#9a7749}
+#immersiveMuseum .im-stage[data-theme=horror]{--wall:#333b3b;--side:#1d2223;--floor:#292929;--frame:#665e4b;--ink:#e0d9c9;--light:rgba(203,220,213,.19);--trim:#696965}
+#immersiveMuseum .im-ceiling{grid-area:1/1/2/4;background:linear-gradient(180deg,#262726,#77766c);clip-path:polygon(0 0,100% 0,87% 100%,13% 100%);position:relative}
+#immersiveMuseum .im-ceiling:after{content:"";position:absolute;left:18%;right:18%;bottom:7px;height:4px;background:#292a26;box-shadow:0 2px 2px #aaa8}
+#immersiveMuseum .im-side{grid-row:1/4;z-index:-1;background:linear-gradient(90deg,#0006,transparent),var(--side)}
+#immersiveMuseum .im-side.left{grid-column:1;clip-path:polygon(0 0,100% 42px,100% calc(100% - 100px),0 100%)}
+#immersiveMuseum .im-side.right{grid-column:3;clip-path:polygon(0 42px,100% 0,100% 100%,0 calc(100% - 100px));background:linear-gradient(270deg,#0006,transparent),var(--side)}
+#immersiveMuseum .im-floor{grid-area:3/1/4/4;clip-path:polygon(13% 0,87% 0,100% 100%,0 100%);background:repeating-linear-gradient(92deg,#0000 0 58px,#0002 59px 61px),repeating-linear-gradient(0deg,#0000 0 23px,#0003 24px 25px),linear-gradient(180deg,#0003,#0000),var(--floor)}
+#immersiveMuseum .im-wall{grid-area:2/2/3/3;background:radial-gradient(ellipse at 30% 12%,var(--light),transparent 53%),radial-gradient(ellipse at 72% 12%,var(--light),transparent 53%),var(--wall);border-bottom:9px solid var(--trim);box-shadow:inset 0 0 44px #0002;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:22px clamp(12px,4vw,60px) 28px;position:relative}
+#immersiveMuseum .im-wallmark{color:var(--ink);font-size:10px;letter-spacing:.18em;text-align:center;opacity:.75;margin:0 0 18px}
+#immersiveMuseum .im-works{display:flex;justify-content:center;align-items:center;gap:clamp(14px,5vw,65px);min-width:0}
+#immersiveMuseum .im-piece{flex:0 1 360px;min-width:0;display:flex;flex-direction:column;align-items:center}
+#immersiveMuseum button.im-art{display:flex;align-items:center;justify-content:center;background:var(--frame);border:0;padding:8px;max-width:100%;box-shadow:5px 12px 20px #0005,inset 0 0 0 2px #ffffff25;border-radius:0;position:relative}
+#immersiveMuseum .im-art img{display:block;width:auto;height:auto;max-width:100%;max-height:clamp(220px,44vh,475px);object-fit:contain;background:#b4afa4;margin:0}
+#immersiveMuseum .im-label{color:var(--ink);font-size:11px;line-height:1.4;letter-spacing:.025em;margin:12px 0 0;max-width:95%;text-align:center}
+#immersiveMuseum .im-label small{display:block;opacity:.7;font-size:10px;margin-top:3px}
+#immersiveMuseum .im-empty{color:var(--ink);text-align:center;max-width:280px;margin:20px auto}
+#immersiveMuseum .im-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:13px clamp(12px,4vw,54px);background:#171a1b;border-top:1px solid #424443}
+#immersiveMuseum .im-nav{display:flex;gap:7px;align-items:center}
+#immersiveMuseum .im-count{font-size:11px;letter-spacing:.08em;color:#d1c3a5;text-align:center}
+#immersiveMuseum .im-help{font-size:10px;color:#aaa9a0;text-align:center;padding:0 8px 10px;background:#171a1b}
+#immersiveMuseum .im-detail{position:fixed;inset:0;background:#111e;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 16px 20px;z-index:5;overflow:auto}
+#immersiveMuseum .im-detail[hidden]{display:none}
+#immersiveMuseum .im-detail img{max-width:95%;max-height:75vh;object-fit:contain}
+#immersiveMuseum .im-detail button{position:absolute;right:18px;top:14px}
+#immersiveMuseum .im-detail p{font-size:13px;text-align:center;color:#eee;margin:12px}
+@media(max-width:650px){#immersiveMuseum .im-head{padding:10px;align-items:flex-start}#immersiveMuseum .im-head-actions{gap:5px;max-width:47%}#immersiveMuseum .im-head-actions select{width:100%;max-width:100%;padding:7px;font-size:11px}#immersiveMuseum .im-head-actions button{font-size:11px;padding:7px;min-height:36px}#immersiveMuseum .im-stage{grid-template-columns:7% 86% 7%;grid-template-rows:25px minmax(290px,1fr) 56px;min-height:370px}#immersiveMuseum .im-ceiling{clip-path:polygon(0 0,100% 0,93% 100%,7% 100%)}#immersiveMuseum .im-floor{clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}#immersiveMuseum .im-side.left{clip-path:polygon(0 0,100% 25px,100% calc(100% - 56px),0 100%)}#immersiveMuseum .im-side.right{clip-path:polygon(0 25px,100% 0,100% 100%,0 calc(100% - 56px))}#immersiveMuseum .im-wall{padding:15px 10px}#immersiveMuseum .im-art img{max-height:45vh}#immersiveMuseum .im-controls{justify-content:center;padding:9px 8px}#immersiveMuseum .im-count{order:-1;width:100%}#immersiveMuseum .im-nav button{font-size:12px;padding:7px 10px}}
+</style>
 </head>
 <body>
 <div id="grain"></div><button aria-label="Switch language" class="language-toggle" id="languageToggle" type="button">中文</button>
@@ -59,7 +105,7 @@
 <header class="topbar">
 <a class="brand" href="#foyer"><img alt="" src="assets/rayan-mark.svg"/> RAYAN / 2026</a>
 <nav aria-label="Museum rooms" class="room-nav"><a data-en="FOYER" data-zh="序厅" href="#foyer">FOYER</a><a data-en="01" data-zh="01" href="#room01">01</a><a data-en="02" data-zh="02" href="#room02">02</a><a data-en="03" data-zh="03" href="#room03">03</a><a data-en="04" data-zh="04" href="#room04">04</a><a data-en="05" data-zh="05" href="#room05">05</a><a data-en="06" data-zh="06" href="#room06">06</a><a data-en="07" data-zh="07" href="#room07">07</a><a data-en="08" data-zh="08" href="#room08">08</a><a data-en="09" data-zh="09" href="#photo09a">09</a><a data-en="10" data-zh="10" href="#special">10</a><a data-en="CHECK-IN" data-zh="打卡" href="#photospot">CHECK-IN</a><a data-en="BOOK" data-zh="留言" href="#guestbook">BOOK</a><a data-en="EXIT" data-zh="出口" href="#exit">EXIT</a></nav>
-<div class="top-actions">
+<div class="top-actions"><button type="button" class="icon-button" id="immersiveButton" data-en="3D VIEW" data-zh="沉浸参观">3D VIEW</button>
 <button aria-label="Open museum passport" class="icon-button" data-en="PASS" data-zh="护照" id="passportButton">PASS</button>
 <button aria-label="Open exhibition map" class="icon-button" data-en="MAP" data-zh="地图" id="mapButton">MAP</button>
 </div>
@@ -78,6 +124,7 @@
 </div>
 <div class="foyer-note" data-en="Take the route slowly. Open works for a closer view, switch languages at any time, and use MAP to jump between rooms. Your museum passport records each room you enter." data-zh="可以慢慢参观。点击作品查看细节，随时切换中英文，也可以用 MAP 快速跳转。博物馆护照会自动记录你进入过的展厅。">Take the route slowly. Open works for a closer view, switch languages at any time, and use MAP to jump between rooms. Your museum passport records each room you enter.</div>
 <div aria-label="Museum wayfinding" class="foyer-wayfinding"><div class="wayfinding-title" data-en="PUBLIC ROUTE / 公开路线" data-zh="公开路线 / PUBLIC ROUTE">PUBLIC ROUTE / 公开路线</div><a href="#origin"><b>00</b><span data-en="ARCHIVE STUDIES" data-zh="早期档案">ARCHIVE STUDIES</span><i>→</i></a><a href="#room01"><b>01–04</b><span data-en="EVERYDAY WORLDS" data-zh="日常世界">EVERYDAY WORLDS</span><i>→</i></a><a href="#room05"><b>05–08</b><span data-en="ACROSS ART HISTORY" data-zh="穿越画史">ACROSS ART HISTORY</span><i>→</i></a><a href="#photo09a"><b>09</b><span data-en="PHOTO SALON" data-zh="精选摄影室">PHOTO SALON</span><i>→</i></a><a href="#special"><b>10</b><span data-en="AFTER HOURS GATE" data-zh="闭馆后入口">AFTER HOURS GATE</span><i>→</i></a><a href="#photospot"><b>P</b><span data-en="CHECK-IN / VISITOR BOOK" data-zh="打卡与留言">CHECK-IN / VISITOR BOOK</span><i>→</i></a></div>
+<button type="button" class="museum-button ghost" id="immersiveFoyer" data-en="ENTER IMMERSIVE GALLERY" data-zh="进入沉浸式展厅">ENTER IMMERSIVE GALLERY</button>
 <a class="next-link" data-en="BEGIN THE EXHIBITION ↓" data-zh="开始参观 ↓" href="#origin">BEGIN THE EXHIBITION ↓</a>
 </div>
 <figure class="hero-frame">
@@ -260,5 +307,69 @@
 </main>
 <script src="assets/shared-config.js"></script>
 <script src="assets/app.js?v=20260929c"></script><script src="assets/v6.js?v=20260929c"></script>
-<script src="assets/photo-data-a.js"></script><script src="assets/photo-data-b.js"></script><script src="assets/photo-data-c.js"></script><script src="assets/photo-data-d.js"></script><script src="assets/photo-loader.js"></script></body>
+<script src="assets/photo-data-a.js"></script><script src="assets/photo-data-b.js"></script><script src="assets/photo-data-c.js"></script><script src="assets/photo-data-d.js"></script><script src="assets/photo-loader.js"></script>
+<dialog id="immersiveMuseum" aria-labelledby="imTitle">
+<div class="im-shell">
+<header class="im-head"><div><div class="im-brand">RAYAN / VIRTUAL MUSEUM</div><h2 class="im-title" id="imTitle"></h2></div><div class="im-head-actions"><select id="imRoomSelect" aria-label="Gallery / 展厅"></select><button type="button" id="imClose">✕ <span data-en="Browse" data-zh="作品浏览">Browse</span></button></div></header>
+<div class="im-stage" id="imStage"><div class="im-ceiling" aria-hidden="true"></div><div class="im-side left" aria-hidden="true"></div><div class="im-side right" aria-hidden="true"></div><div class="im-floor" aria-hidden="true"></div><div class="im-wall"><p class="im-wallmark" id="imWallmark"></p><div class="im-works" id="imWorks"></div></div></div>
+<div class="im-controls"><div class="im-nav"><button type="button" id="imPrevRoom">« <span data-en="Room" data-zh="上一厅">Room</span></button><button type="button" id="imPrev">← <span data-en="Wall" data-zh="左侧展墙">Wall</span></button></div><div class="im-count" id="imCount" aria-live="polite"></div><div class="im-nav"><button type="button" id="imNext"><span data-en="Wall" data-zh="右侧展墙">Wall</span> →</button><button type="button" id="imNextRoom"><span data-en="Room" data-zh="下一厅">Room</span> »</button></div></div>
+<div class="im-help" data-en="Select a work to look closer · Arrow keys to move · Esc to return" data-zh="点击作品放大 · 方向键移动 · Esc 返回">Select a work to look closer · Arrow keys to move · Esc to return</div>
+<div class="im-detail" id="imDetail" hidden><button type="button" id="imDetailClose" aria-label="Close artwork / 关闭作品">✕</button><img id="imDetailImage" alt=""/><p id="imDetailLabel"></p></div>
+</div></dialog>
+<script id="immersiveScript">
+(()=> {
+"use strict";
+const q=id=>document.getElementById(id), d=q('immersiveMuseum'), detail=q('imDetail'), stage=q('imStage'), select=q('imRoomSelect'), works=q('imWorks');
+if(!d || typeof d.showModal!=='function')return;
+const defs=[
+['origin','00 · Archive Studies','00 · 早期档案','ink'],['room01','01 · Quiet Days','01 · 静日','warm'],['room02','02 · Café & Studio','02 · 咖啡与工作室','warm'],['room03','03 · Twilight & Rest','03 · 黄昏与休憩','warm'],['room04','04 · Identity & Mood','04 · 人物与情绪','modern'],['room05','05 · Ink & Print','05 · 水墨与版画','ink'],['room06','06 · Mural & Oil','06 · 壁画与油画','classic'],['room07','07 · Light & Night','07 · 光与夜色','classic'],['room08','08 · Ornament & Form','08 · 装饰与形式','modern'],['photo09a','09A · Portraits','09A · 肖像','modern'],['photo09b','09B · Form & Detail','09B · 造型与细节','modern'],['photo09c','09C · Light Studies','09C · 光线研究','modern'],['photo09d','09D · Environment','09D · 环境肖像','modern'],['starlight','★ · Starlight Chamber','★ · 明星秘密馆','star'],['secretroom','S1 · Uncanny Rooms','S1 · 异常空间','horror'],['secretroom-b','S2 · Gothic Depths','S2 · 哥特深处','horror']];
+const zh=()=>document.documentElement.lang.startsWith('zh'), tr=(en,z)=>zh()?z:en, available=()=>defs.filter(x=>q(x[0])&&!q(x[0]).classList.contains('is-hidden'));
+const mobile=matchMedia('(max-width:650px)'), pageSize=()=>mobile.matches?1:2;
+let room='room01',page=0,stampTimer, previousOverflow='',detailTrigger=null;
+const cards=()=>Array.from(q(room)?.querySelectorAll('.artwork, .starlight-key')||[]).filter(x=>x.querySelector('img'));
+function setText(){
+ d.querySelectorAll('[data-en][data-zh]').forEach(e=>e.textContent=tr(e.dataset.en,e.dataset.zh));
+}
+function stamp(){clearTimeout(stampTimer);const id=room;stampTimer=setTimeout(()=>{if(d.open&&room===id&&available().some(x=>x[0]===id)){const key=q(id)?.dataset.stamp;if(key&&typeof addStamp==='function')addStamp(key);}},450);}
+function showDetail(card,trigger){
+ const img=card.querySelector('img');if(!img)return;
+ if(card.classList.contains('artwork')&&typeof closeLightbox==='function'){card.click();closeLightbox();document.body.style.overflow='hidden';}
+ q('imDetailImage').src=img.getAttribute('src')||img.currentSrc;q('imDetailImage').alt=img.alt;
+ q('imDetailLabel').textContent=card.dataset.title||img.alt;
+ detailTrigger=trigger;detail.hidden=false;q('imDetailClose').focus();
+}
+function closeDetail(){detail.hidden=true;q('imDetailImage').removeAttribute('src');if(detailTrigger?.isConnected)detailTrigger.focus();detailTrigger=null;}
+function render(){
+ const list=available();if(!list.some(x=>x[0]===room))room=list[0]?.[0]||'room01';
+ const def=list.find(x=>x[0]===room);if(!def)return;
+ setText();q('imTitle').textContent=tr(def[1],def[2]);stage.dataset.theme=def[3];
+ select.replaceChildren();list.forEach(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=tr(x[1],x[2]);select.append(o);});select.value=room;
+ const all=cards(),size=pageSize(),pages=Math.max(1,Math.ceil(all.length/size));page=Math.max(0,Math.min(page,pages-1));works.replaceChildren();
+ all.slice(page*size,(page+1)*size).forEach(card=>{
+ const source=card.querySelector('img'), item=document.createElement('div'),btn=document.createElement('button'),img=document.createElement('img'),label=document.createElement('div'),year=document.createElement('small');
+ item.className='im-piece';btn.className='im-art';btn.type='button';img.src=source.getAttribute('src')||source.currentSrc;img.alt=source.alt;img.decoding='async';
+ const title=card.dataset.title||source.alt;btn.setAttribute('aria-label',tr('View ','欣赏 ')+title);btn.append(img);btn.addEventListener('click',()=>showDetail(card,btn));
+ label.className='im-label';const code=card.dataset.caption?.split(' · ')[0];label.textContent=(code?code+' · ':'')+title;year.textContent='2026';label.append(year);item.append(btn,label);works.append(item);
+ });
+ if(!all.length){const p=document.createElement('p');p.className='im-empty';p.textContent=tr('No works on this wall.','本展墙暂无作品。');works.append(p);}
+ q('imWallmark').textContent=tr('RAYAN COLLECTION / WALL ','RAYAN 馆藏 / 展墙 ')+String(page+1).padStart(2,'0');
+ q('imCount').textContent=tr('WALL ','展墙 ')+(page+1)+' / '+pages+' · '+all.length+tr(' WORKS',' 件作品');
+ q('imPrev').disabled=page===0;q('imNext').disabled=page>=pages-1;
+ q('imPrevRoom').disabled=list.findIndex(x=>x[0]===room)<=0;
+ q('imNextRoom').disabled=false;const next=q('imNextRoom').querySelector('span');next.dataset.en=room==='photo09d'?'After hours':room==='starlight'&&!list.some(x=>x[0]==='secretroom')?'Secret door':list.at(-1)?.[0]===room?'Exit':'Room';next.dataset.zh=room==='photo09d'?'秘密入口':room==='starlight'&&!list.some(x=>x[0]==='secretroom')?'深层入口':list.at(-1)?.[0]===room?'出口':'下一厅';next.textContent=tr(next.dataset.en,next.dataset.zh);
+}
+function changeRoom(id){if(!available().some(x=>x[0]===id))return;closeDetail();room=id;page=0;render();stamp();}
+function closeTour(target){clearTimeout(stampTimer);closeDetail();d.close();document.body.style.overflow=previousOverflow;if(target)q(target)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+function nextRoom(delta){const list=available(),i=list.findIndex(x=>x[0]===room);if(delta>0&&room==='photo09d'){closeTour('special');return;}if(delta>0&&room==='starlight'&&!list.some(x=>x[0]==='secretroom')){closeTour('starlight');return;}if(delta>0&&i===list.length-1){closeTour('exit');return;}if(list[i+delta])changeRoom(list[i+delta][0]);}
+function openTour(){if(q('museum')?.classList.contains('is-hidden')||d.open)return;const hash=location.hash.slice(1),visible=available();let closest=visible.find(x=>x[0]===hash);if(!closest){closest=visible.filter(x=>{const r=q(x[0]).getBoundingClientRect();return r.top<innerHeight*.6&&r.bottom>0;})[0];}room=closest?.[0]||'room01';page=0;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';render();d.showModal();stamp();}
+q('immersiveButton').addEventListener('click',openTour);q('immersiveFoyer').addEventListener('click',openTour);
+q('imClose').addEventListener('click',()=>closeTour(room));q('imDetailClose').addEventListener('click',closeDetail);
+q('imPrev').addEventListener('click',()=>{page--;render();});q('imNext').addEventListener('click',()=>{page++;render();});
+q('imPrevRoom').addEventListener('click',()=>nextRoom(-1));q('imNextRoom').addEventListener('click',()=>nextRoom(1));select.addEventListener('change',()=>changeRoom(select.value));
+d.addEventListener('cancel',e=>{e.preventDefault();if(!detail.hidden)closeDetail();else closeTour(room);});
+d.addEventListener('keydown',e=>{if(!detail.hidden||e.target===select)return;if(e.key==='ArrowRight'){e.preventDefault();if(!q('imNext').disabled)q('imNext').click();else nextRoom(1);}if(e.key==='ArrowLeft'){e.preventDefault();if(!q('imPrev').disabled)q('imPrev').click();else nextRoom(-1);}});
+mobile.addEventListener?.('change',()=>{if(d.open){page=0;render();}});
+})();
+</script>
+</body>
 </html>
