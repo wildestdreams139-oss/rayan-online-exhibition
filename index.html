@@ -62,6 +62,39 @@
 @media(prefers-reduced-motion:no-preference){#immersiveMuseum .im-piece{animation:imWhiteCubeIn .25s ease-out}#immersiveMuseum .im-art{transition:transform .2s,box-shadow .2s}@keyframes imWhiteCubeIn{from{opacity:.35;transform:translateX(5px)}to{opacity:1;transform:translateX(0)}}}
 @media(max-width:650px){#immersiveMuseum .im-head{padding:12px;align-items:flex-start}#immersiveMuseum .im-brand{font-size:8px}#immersiveMuseum .im-head-actions{gap:5px;max-width:47%}#immersiveMuseum .im-head-actions select{width:100%;max-width:100%;padding:7px;font-size:11px}#immersiveMuseum .im-head-actions button{font-size:11px;padding:7px;min-height:36px}#immersiveMuseum .im-stage{grid-template-columns:6% 88% 6%;grid-template-rows:34px minmax(290px,1fr) 64px;min-height:390px}#immersiveMuseum .im-ceiling{clip-path:polygon(0 0,100% 0,94% 100%,6% 100%)}#immersiveMuseum .im-ceiling:before{top:6px;height:9px}#immersiveMuseum .im-floor{clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}#immersiveMuseum .im-side.left{clip-path:polygon(0 0,100% 34px,100% calc(100% - 64px),0 100%)}#immersiveMuseum .im-side.right{clip-path:polygon(0 34px,100% 0,100% 100%,0 calc(100% - 64px))}#immersiveMuseum .im-wall{padding:14px 12px 24px}#immersiveMuseum .im-wallmark{margin-bottom:12px}#immersiveMuseum .im-art img{max-height:49vh}#immersiveMuseum .im-works{max-height:none}#immersiveMuseum .im-controls{justify-content:center;padding:9px 8px}#immersiveMuseum .im-count{order:-1;width:100%}#immersiveMuseum .im-nav button{font-size:11px;padding:7px 9px}}
 </style>
+<style id="rayanWalkStyles">
+#rayanWalk3D{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;background:#e9e9e5;color:#20221f;overflow:hidden;font-family:Arial,"Noto Sans SC",sans-serif;z-index:10000}
+#rayanWalk3D::backdrop{background:#e9e9e5}#rayanWalk3D *{box-sizing:border-box}
+#rayanWalk3D .walk-shell{height:100%;display:flex;flex-direction:column;position:relative}
+#rayanWalk3D .walk-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(12px,4vw,48px);background:#fafaf8;border-bottom:1px solid #d7d8d3;z-index:2}
+#rayanWalk3D .walk-brand{font-size:9px;letter-spacing:.19em;font-weight:bold;color:#5d615a}
+#rayanWalk3D h2{font-size:clamp(18px,2.8vw,32px);font-weight:400;letter-spacing:-.035em;margin:5px 0 0;line-height:1.1;color:#20221f}
+#rayanWalk3D button,#rayanWalk3D select{font:inherit;font-size:12px;min-height:42px;color:#252923;background:#fafaf8;border:1px solid #d1d3cc;border-radius:0;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+#rayanWalk3D button:focus-visible,#rayanWalk3D select:focus-visible{outline:2px solid #668451;outline-offset:2px}
+#rayanWalk3D button:disabled{opacity:.4;cursor:default}
+#rayanWalk3D .walk-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}
+#rayanWalk3D select{max-width:210px}
+#rayanWalk3D .walk-viewport{flex:1;position:relative;min-height:0;overflow:hidden;background:#d9dad6}
+#rayanWalk3D .walk-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#rayanWalk3D .walk-canvas:active{cursor:grabbing}
+#rayanWalk3D .walk-note{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;background:#f4f4f0;color:#333;z-index:3;font-size:14px}
+#rayanWalk3D [hidden]{display:none!important}
+#rayanWalk3D .walk-hud{position:absolute;top:12px;left:12px;background:#fafaf8e8;border:1px solid #c6c8c0;padding:9px 12px;font-size:11px;pointer-events:none}
+#rayanWalk3D .walk-map{position:absolute;top:12px;right:12px;width:100px;height:110px;background:#fafaf8ed;border:1px solid #c6c8c0;pointer-events:none}
+#rayanWalk3D .walk-crosshair{position:absolute;top:50%;left:50%;width:7px;height:7px;border:1px solid #80857a;border-radius:100%;transform:translate(-50%,-50%);pointer-events:none}
+#rayanWalk3D .walk-pad{position:absolute;bottom:16px;left:16px;display:grid;grid-template-columns:repeat(3,44px);gap:4px;z-index:2}
+#rayanWalk3D .walk-pad button{padding:0;font-size:20px;background:#fafaf8dc;min-height:44px;user-select:none;touch-action:none}
+#rayanWalk3D .walk-pad button.active{background:#d0ddc7}
+#rayanWalk3D .walk-turn{position:absolute;bottom:16px;right:16px;display:flex;gap:4px;z-index:2}
+#rayanWalk3D .walk-turn button{background:#fafaf8dc;font-size:21px;width:45px;padding:0;user-select:none;touch-action:none}
+#rayanWalk3D .walk-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px clamp(10px,4vw,48px);background:#fafaf8;border-top:1px solid #d7d8d3}
+#rayanWalk3D .walk-foot span{font-size:10px;color:#64685e;text-align:center}
+#rayanWalk3D .walk-detail{position:absolute;inset:0;background:#f7f7f5;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 14px 16px}
+#rayanWalk3D .walk-detail img{max-width:95%;max-height:78%;object-fit:contain;box-shadow:0 5px 25px #0002}
+#rayanWalk3D .walk-detail p{font-size:13px;text-align:center;color:#252923;margin:14px}
+#rayanWalk3D .walk-detail button{position:absolute;top:12px;right:12px}
+@media(max-width:650px){#rayanWalk3D .walk-head{padding:9px;align-items:flex-start}#rayanWalk3D .walk-brand{font-size:8px}#rayanWalk3D .walk-actions{max-width:52%;gap:4px}#rayanWalk3D select{width:100%;max-width:100%;min-height:34px;font-size:11px}#rayanWalk3D .walk-actions button{min-height:34px;padding:5px 8px;font-size:11px}#rayanWalk3D .walk-map{width:68px;height:78px}#rayanWalk3D .walk-hud{font-size:10px}#rayanWalk3D .walk-foot span{display:none}#rayanWalk3D .walk-pad{bottom:10px;left:10px}#rayanWalk3D .walk-turn{bottom:10px;right:10px}}
+</style>
 </head>
 <body>
 <div id="grain"></div><button aria-label="Switch language" class="language-toggle" id="languageToggle" type="button">中文</button>
@@ -369,14 +402,89 @@ function render(){
 function changeRoom(id){if(!available().some(x=>x[0]===id))return;closeDetail();room=id;page=0;render();stamp();}
 function closeTour(target){clearTimeout(stampTimer);closeDetail();d.close();document.body.style.overflow=previousOverflow;if(target)q(target)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
 function nextRoom(delta){const list=available(),i=list.findIndex(x=>x[0]===room);if(delta>0&&room==='photo09d'){closeTour('special');return;}if(delta>0&&room==='starlight'&&!list.some(x=>x[0]==='secretroom')){closeTour('starlight');return;}if(delta>0&&i===list.length-1){closeTour('exit');return;}if(list[i+delta])changeRoom(list[i+delta][0]);}
-function openTour(){if(q('museum')?.classList.contains('is-hidden')||d.open)return;const hash=location.hash.slice(1),visible=available();let closest=visible.find(x=>x[0]===hash);if(!closest){closest=visible.filter(x=>{const r=q(x[0]).getBoundingClientRect();return r.top<innerHeight*.6&&r.bottom>0;})[0];}room=closest?.[0]||'room01';page=0;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';render();d.showModal();stamp();}
-q('immersiveButton').addEventListener('click',openTour);q('immersiveFoyer').addEventListener('click',openTour);
+function openTour(startId){if(q('museum')?.classList.contains('is-hidden')||d.open)return;const hash=location.hash.slice(1),visible=available();let closest=visible.find(x=>x[0]===(typeof startId==='string'?startId:hash));if(!closest){closest=visible.filter(x=>{const r=q(x[0]).getBoundingClientRect();return r.top<innerHeight*.6&&r.bottom>0;})[0];}room=closest?.[0]||'room01';page=0;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';render();d.showModal();stamp();}
+window.rayanOpenWall=openTour;const chooseMode=()=>typeof window.rayanOpen3D==='function'?window.rayanOpen3D():openTour();q('immersiveButton').addEventListener('click',chooseMode);q('immersiveFoyer').addEventListener('click',chooseMode);
 q('imClose').addEventListener('click',()=>closeTour(room));q('imDetailClose').addEventListener('click',closeDetail);
 q('imPrev').addEventListener('click',()=>{page--;render();});q('imNext').addEventListener('click',()=>{page++;render();});
 q('imPrevRoom').addEventListener('click',()=>nextRoom(-1));q('imNextRoom').addEventListener('click',()=>nextRoom(1));select.addEventListener('change',()=>changeRoom(select.value));
 d.addEventListener('cancel',e=>{e.preventDefault();if(!detail.hidden)closeDetail();else closeTour(room);});
 d.addEventListener('keydown',e=>{if(!detail.hidden||e.target===select)return;if(e.key==='ArrowRight'){e.preventDefault();if(!q('imNext').disabled)q('imNext').click();else nextRoom(1);}if(e.key==='ArrowLeft'){e.preventDefault();if(!q('imPrev').disabled)q('imPrev').click();else nextRoom(-1);}});
 mobile.addEventListener?.('change',()=>{if(d.open){page=0;render();}});
+})();
+</script>
+
+<dialog id="rayanWalk3D" aria-labelledby="walkTitle">
+<div class="walk-shell">
+<header class="walk-head"><div><div class="walk-brand">RAYAN / CONTEMPORARY ART MUSEUM</div><h2 id="walkTitle">3D WALK</h2></div><div class="walk-actions"><select id="walkRoomSelect" aria-label="Gallery / 展厅"></select><button type="button" id="walkWall" data-en="Wall view" data-zh="展墙模式">Wall view</button><button type="button" id="walkClose" data-en="Exit 3D" data-zh="退出3D">Exit 3D</button></div></header>
+<div class="walk-viewport" id="walkViewport"><div id="walkNote" class="walk-note" role="status">Loading 3D gallery…</div><div id="walkHud" class="walk-hud"></div><canvas class="walk-map" id="walkMap" width="100" height="110" aria-label="Room map / 展厅平面图"></canvas><div class="walk-crosshair" aria-hidden="true"></div>
+<div class="walk-pad" aria-label="Move / 移动"><span></span><button type="button" data-move="forward" aria-label="Forward / 前进">↑</button><span></span><button type="button" data-move="left" aria-label="Move left / 左移">←</button><button type="button" data-move="back" aria-label="Back / 后退">↓</button><button type="button" data-move="right" aria-label="Move right / 右移">→</button></div>
+<div class="walk-turn"><button type="button" data-move="turnL" aria-label="Turn left / 左转">↶</button><button type="button" data-move="turnR" aria-label="Turn right / 右转">↷</button><button type="button" id="walkReset" aria-label="Reset view / 重置视角">⌂</button></div>
+</div>
+<footer class="walk-foot"><button type="button" id="walkPrev" data-en="← Previous gallery" data-zh="← 上一厅">← Previous gallery</button><span data-en="WASD / arrows to move · Drag to look · Tap artwork to enlarge" data-zh="WASD / 方向键移动 · 拖动环顾 · 点击作品放大">WASD / arrows to move · Drag to look · Tap artwork to enlarge</span><button type="button" id="walkNext" data-en="Next gallery →" data-zh="下一厅 →">Next gallery →</button></footer>
+<div id="walkDetail" class="walk-detail" hidden><button type="button" id="walkDetailClose" data-en="Close ×" data-zh="关闭 ×">Close ×</button><img id="walkDetailImg" alt=""/><p id="walkDetailTitle"></p></div>
+</div></dialog>
+<script id="rayanWalkScript">
+(()=> {
+"use strict";
+const q=id=>document.getElementById(id),d=q('rayanWalk3D'),vp=q('walkViewport'),note=q('walkNote'),select=q('walkRoomSelect'),detail=q('walkDetail');
+if(!d || typeof d.showModal!=='function')return;
+const defs=[['origin','00 · Archive Studies','00 · 早期档案'],['room01','01 · Quiet Days','01 · 静日'],['room02','02 · Café & Studio','02 · 咖啡与工作室'],['room03','03 · Twilight & Rest','03 · 黄昏与休憩'],['room04','04 · Identity & Mood','04 · 人物与情绪'],['room05','05 · Ink & Print','05 · 水墨与版画'],['room06','06 · Mural & Oil','06 · 壁画与油画'],['room07','07 · Light & Night','07 · 光与夜色'],['room08','08 · Ornament & Form','08 · 装饰与形式'],['photo09a','09A · Portraits','09A · 肖像'],['photo09b','09B · Form & Detail','09B · 造型与细节'],['photo09c','09C · Light Studies','09C · 光线研究'],['photo09d','09D · Environment','09D · 环境肖像'],['starlight','★ · Starlight Chamber','★ · 明星秘密馆'],['secretroom','S1 · Uncanny Rooms','S1 · 异常空间'],['secretroom-b','S2 · Gothic Depths','S2 · 哥特深处']];
+const zh=()=>document.documentElement.lang.startsWith('zh'),tr=(a,b)=>zh()?b:a,available=()=>defs.filter(x=>q(x[0])&&!q(x[0]).classList.contains('is-hidden'));
+const title=c=>{const p=(c.dataset.title||c.querySelector('img')?.alt||'RAYAN').split(' / ');return zh()?(p[1]||p[0]):p[0];};
+const keys=new Set(), mapKeys={w:'forward',ArrowUp:'forward',s:'back',ArrowDown:'back',a:'left',d:'right',ArrowLeft:'turnL',ArrowRight:'turnR',q:'turnL',e:'turnR'};
+let T,renderer,scene,camera,ray,frame=0,last=0,yaw=0,pitch=0,room='room01',gen=0,opened=0,previousOverflow='',drag=null,stampTimer,targets=[],maps=[],resizeObserver;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function syncText(){d.querySelectorAll('[data-en][data-zh]').forEach(e=>e.textContent=tr(e.dataset.en,e.dataset.zh));}
+function refreshUI(){const list=available(),def=list.find(x=>x[0]===room);if(!def)return;syncText();q('walkTitle').textContent=tr(def[1],def[2]);select.replaceChildren(...list.map(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=tr(x[1],x[2]);return o;}));select.value=room;q('walkPrev').disabled=list[0][0]===room;}
+function disposeScene(){gen++;if(scene){scene.traverse(o=>{o.geometry?.dispose();const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];ms.forEach(m=>{m.map?.dispose();m.dispose();});});}scene=null;targets=[];maps=[];}
+function makeBox(w,h,dep,color,x,y,z,standard=true){const mat=standard?new T.MeshStandardMaterial({color,roughness:.85}):new T.MeshBasicMaterial({color});const m=new T.Mesh(new T.BoxGeometry(w,h,dep),mat);m.position.set(x,y,z);scene.add(m);return m;}
+function labelTexture(text,meta,dark){const c=document.createElement('canvas');c.width=768;c.height=160;const ctx=c.getContext('2d');ctx.fillStyle=dark?'#272b28':'#f4f4ef';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle=dark?'#ecece6':'#252823';ctx.font='35px Arial, sans-serif';ctx.fillText(text,18,54,730);ctx.font='23px Arial, sans-serif';ctx.fillStyle=dark?'#c6c8c0':'#60635b';ctx.fillText(meta,18,102,730);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;return tex;}
+function art(card,x,z,rot,dark,maxW=2.35){const source=card.querySelector('img');const g=new T.Group();g.position.set(x,1.93,z);g.rotation.y=rot;scene.add(g);
+const frameM=new T.Mesh(new T.BoxGeometry(1,1,.085),new T.MeshStandardMaterial({color:dark?0x9e997c:0x333631,roughness:.65}));g.add(frameM);
+const imgM=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:0xd7d8d0}));imgM.position.z=.05;g.add(imgM);imgM.userData.card=card;targets.push(imgM);
+const code=card.dataset.caption?.split(' · ')[0]||'RAYAN';const plaque=new T.Mesh(new T.PlaneGeometry(.86,.18),new T.MeshBasicMaterial({map:labelTexture(title(card),code+' · 2026',dark)}));g.add(plaque);
+function fit(w,h){const ratio=w/h||.76, height=Math.min(2.35,maxW/ratio),width=height*ratio;frameM.scale.set(width+.085,height+.085,1);imgM.scale.set(width,height,1);plaque.position.set(Math.min(.65,width*.18),-height/2-.19,.03);}
+fit(source.naturalWidth||900,source.naturalHeight||1200);const ticket=gen;
+new T.TextureLoader().load(source.getAttribute('src')||source.currentSrc,tex=>{if(ticket!==gen){tex.dispose();return;}tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());imgM.material.map=tex;imgM.material.color.set(0xffffff);imgM.material.needsUpdate=true;fit(tex.image.width,tex.image.height);},undefined,()=>{if(ticket===gen)imgM.material.color.set(0x999d92);});
+maps.push([x,z]);}
+function sign(x,y,z,w,h,text,dark,rot=0){const p=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:labelTexture(text,'RAYAN / MUSEUM',dark)}));p.position.set(x,y,z);p.rotation.y=rot;scene.add(p);return p;}
+function reset(){if(!camera)return;camera.position.set(0,1.65,5.6);yaw=0;pitch=0;camera.rotation.order='YXZ';camera.rotation.set(0,0,0);}
+function build(id){if(!available().some(x=>x[0]===id))return;clearTimeout(stampTimer);room=id;refreshUI();disposeScene();scene=new T.Scene();const dark=id==='starlight'||id.startsWith('secretroom'),wall=dark?0x292e2b:0xf2f2ed,floor=dark?0x3c413d:0xbfc2bd;scene.background=new T.Color(wall);camera=new T.PerspectiveCamera(66,1,.04,55);camera.rotation.order='YXZ';ray=new T.Raycaster();
+scene.add(new T.HemisphereLight(0xffffff,0xb5b9af,dark?1.3:2.1));const light=new T.DirectionalLight(0xffffff,dark?1.5:2.0);light.position.set(0,6,4);scene.add(light);
+makeBox(10.4,.16,14.4,floor,0,-.08,0);makeBox(10.4,.17,14.4,dark?0x222724:0xe0e3de,0,4.25,0);
+makeBox(.2,4.2,14.2,wall,-5.1,2.1,0);makeBox(.2,4.2,14.2,wall,5.1,2.1,0);makeBox(10.2,4.2,.2,wall,0,2.1,7.1);makeBox(10.2,4.2,.2,wall,0,2.1,-7.1);
+for(const z of [-4,0,4]){makeBox(7.4,.045,.15,dark?0xb8b9a9:0xffffff,0,4.13,z,false);makeBox(7.5,.035,.2,dark?0x111512:0xa6aba1,0,4.18,z);}
+for(const z of [-4.5,0,4.5])makeBox(9.98,.008,.015,dark?0x474d48:0xaeb3ac,0,.005,z,false);
+for(const x of [-2.5,0,2.5])makeBox(.015,.008,13.98,dark?0x474d48:0xaeb3ac,x,.005,0,false);
+const list=Array.from(q(id).querySelectorAll('.artwork,.starlight-key')).filter(c=>c.querySelector('img'));
+if(list[0])art(list[0],-2.65,-6.94,0,dark);if(list[1])art(list[1],2.65,-6.94,0,dark);
+const rest=list.slice(2),left=rest.filter((_,i)=>i%2===0),right=rest.filter((_,i)=>i%2===1);
+for(const [arr,x,rot] of [[left,-4.94,Math.PI/2],[right,4.94,-Math.PI/2]])arr.forEach((c,i)=>{const step=12/(arr.length+1);art(c,x,-6+step*(i+1),rot,dark,Math.min(2.35,step-.32));});
+const door=makeBox(1.45,2.65,.09,dark?0x101411:0x5b625a,0,1.325,-6.93,false);door.userData.door=true;targets.push(door);
+makeBox(.035,.26,.09,dark?0xcac4ad:0xe1e4dc,.5,1.2,-6.86,false);sign(0,3.0,-6.92,1.52,.30,tr('NEXT GALLERY →','下一厅 →'),dark);
+sign(0,2.65,6.92,3.4,.66,tr('RAYAN / COLLECTION','RAYAN / 馆藏'),dark,Math.PI);
+reset();resize();q('walkHud').textContent=list.length+tr(' works · Drag to look',' 件作品 · 拖动环顾');
+stampTimer=setTimeout(()=>{if(d.open&&room===id&&typeof addStamp==='function')addStamp(q(id).dataset.stamp);},500);
+}
+function resize(){if(!renderer||!camera)return;const w=vp.clientWidth,h=vp.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}}
+function drawMap(){const c=q('walkMap'),ctx=c.getContext('2d');ctx.clearRect(0,0,100,110);ctx.fillStyle='#f8f8f4';ctx.fillRect(0,0,100,110);ctx.strokeStyle='#858b80';ctx.strokeRect(18,8,64,94);ctx.fillStyle='#474d43';for(const [x,z] of maps){ctx.fillRect(50+x*6.3-1.8,55+z*6.6-1.8,3.6,3.6);}ctx.fillStyle='#72935c';ctx.fillRect(44,6,12,4);const x=50+camera.position.x*6.3,y=55+camera.position.z*6.6;ctx.save();ctx.translate(x,y);ctx.rotate(-yaw);ctx.fillStyle='#65854e';ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(-4,5);ctx.lineTo(4,5);ctx.closePath();ctx.fill();ctx.restore();}
+function loop(t){if(!d.open||!renderer)return;frame=requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||.016);last=t;if(!scene||!camera)return;
+if(detail.hidden){if(keys.has('turnL'))yaw+=dt*1.7;if(keys.has('turnR'))yaw-=dt*1.7;const f=Number(keys.has('forward'))-Number(keys.has('back')),s=Number(keys.has('right'))-Number(keys.has('left')),norm=Math.max(1,Math.hypot(f,s)),v=2.8*dt/norm;camera.position.x=clamp(camera.position.x+(-Math.sin(yaw)*f+Math.cos(yaw)*s)*v,-4.45,4.45);camera.position.z=clamp(camera.position.z+(-Math.cos(yaw)*f-Math.sin(yaw)*s)*v,-6.25,6.25);camera.rotation.set(pitch,yaw,0);}
+renderer.render(scene,camera);drawMap();}
+function closeDetail(){detail.hidden=true;q('walkDetailImg').removeAttribute('src');keys.clear();}
+function showDetail(c){keys.clear();const img=c.querySelector('img');if(c.classList.contains('artwork')&&typeof closeLightbox==='function'){c.click();closeLightbox();document.body.style.overflow='hidden';}q('walkDetailImg').src=img.getAttribute('src')||img.currentSrc;q('walkDetailImg').alt=img.alt;q('walkDetailTitle').textContent=title(c);detail.hidden=false;q('walkDetailClose').focus();}
+function hit(e){if(!ray||!camera||!renderer)return;const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const o=ray.intersectObjects(targets,false)[0]?.object;if(o?.userData.card)showDetail(o.userData.card);else if(o?.userData.door)next(1);}
+function bindCanvas(c){c.addEventListener('pointerdown',e=>{if(drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,dist:0};c.setPointerCapture(e.pointerId);});c.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.dist+=Math.hypot(dx,dy);yaw-=dx*.004;pitch=clamp(pitch-dy*.003,-.8,.8);});c.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;const tap=drag.dist<7;drag=null;if(tap)hit(e);});c.addEventListener('pointercancel',()=>drag=null);c.addEventListener('webglcontextlost',e=>{e.preventDefault();if(d.open){note.hidden=false;note.textContent=tr('3D unavailable. Choose Wall view above.','3D 暂不可用，请点击上方展墙模式。');cancelAnimationFrame(frame);}});}
+function close(target){opened++;clearTimeout(stampTimer);cancelAnimationFrame(frame);keys.clear();drag=null;closeDetail();resizeObserver?.disconnect();disposeScene();if(renderer){renderer.domElement.remove();renderer.dispose();renderer=null;}if(d.open)d.close();document.body.style.overflow=previousOverflow;if(target)q(target)?.scrollIntoView({behavior:'auto'});}
+function wall(){const id=room;close(id);window.rayanOpenWall?.(id);}
+function next(delta){const list=available(),i=list.findIndex(x=>x[0]===room);if(delta>0&&room==='photo09d'){close('special');return;}if(delta>0&&room==='starlight'&&!list.some(x=>x[0]==='secretroom')){close('starlight');return;}if(delta>0&&i===list.length-1){close('exit');return;}if(list[i+delta]&&renderer)build(list[i+delta][0]);}
+window.rayanOpen3D=async()=>{if(d.open||q('museum')?.classList.contains('is-hidden'))return;const list=available();room=list.find(x=>x[0]===location.hash.slice(1))?.[0]||list.find(x=>{const r=q(x[0]).getBoundingClientRect();return r.top<innerHeight*.55&&r.bottom>0;})?.[0]||'room01';previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';refreshUI();note.hidden=false;note.textContent=tr('Loading 3D gallery…','正在加载三维展厅…');d.showModal();const ticket=++opened;
+try{if(!T)T=await Promise.race([import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js'),new Promise((_,reject)=>setTimeout(()=>reject(new Error('3D load timeout')),12000))]);if(ticket!==opened||!d.open)return;renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=T.SRGBColorSpace;renderer.domElement.className='walk-canvas';renderer.domElement.setAttribute('aria-label','3D exhibition / 三维展厅');vp.prepend(renderer.domElement);bindCanvas(renderer.domElement);build(room);resizeObserver=new ResizeObserver(resize);resizeObserver.observe(vp);note.hidden=true;last=performance.now();frame=requestAnimationFrame(loop);}
+catch(e){if(ticket!==opened||!d.open)return;console.warn('RAYAN 3D:',e);note.hidden=false;note.textContent=tr('3D is unavailable on this device or network. Choose Wall view above.','当前设备或网络无法加载 3D，请点击上方展墙模式。');}};
+d.querySelectorAll('[data-move]').forEach(b=>{const k=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();if(!renderer)return;b.setPointerCapture(e.pointerId);keys.add(k);b.classList.add('active');});const up=()=>{keys.delete(k);b.classList.remove('active');};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up);});
+document.addEventListener('keydown',e=>{if(!d.open||!detail.hidden||e.target===select)return;const k=mapKeys[e.key]||mapKeys[e.key.toLowerCase()];if(k){e.preventDefault();keys.add(k);}});document.addEventListener('keyup',e=>{const k=mapKeys[e.key]||mapKeys[e.key.toLowerCase()];if(k)keys.delete(k);});window.addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>keys.clear());
+q('walkClose').addEventListener('click',()=>close(room));q('walkWall').addEventListener('click',wall);q('walkPrev').addEventListener('click',()=>next(-1));q('walkNext').addEventListener('click',()=>next(1));q('walkReset').addEventListener('click',reset);q('walkDetailClose').addEventListener('click',closeDetail);select.addEventListener('change',()=>{if(renderer)build(select.value);else room=select.value;});
+d.addEventListener('cancel',e=>{e.preventDefault();if(!detail.hidden)closeDetail();else close(room);});
 })();
 </script>
 </body>
