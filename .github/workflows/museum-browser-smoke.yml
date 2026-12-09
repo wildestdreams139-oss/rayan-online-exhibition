@@ -95,6 +95,19 @@ jobs:
               }
             }
             await page.locator('#walkClose').click();
+            await page.evaluate(()=>window.rayanOpen3D('world'));
+            await ready(page);
+            assert.equal(await page.locator('#walkRoomSelect option').count(),4);
+            for(const id of ['worldHub','worldRenaissance','worldBaroque','worldSculpture'])await visit(page,id,true);
+            await page.locator('#walkHub').click();
+            await ready(page);
+            assert.equal(await page.locator('#walkRoomSelect').inputValue(),'worldHub');
+            await page.locator('#walkNext').click();
+            await ready(page);
+            assert.equal(await page.locator('#walkRoomSelect').inputValue(),'worldRenaissance');
+            await page.locator('#walkGuide').click();
+            await page.waitForTimeout(900);
+            await page.locator('#walkClose').click();
             await page.close();
             const phone=await createPage(true);
             await phone.evaluate(()=>window.rayanOpen3D());
@@ -108,8 +121,12 @@ jobs:
             await ready(phone);
             await phone.screenshot({path:'_screens/mobile-birthday.png'});
             await phone.locator('#walkClose').click();
+            await phone.evaluate(()=>window.rayanOpen3D('world:worldSculpture'));
+            await ready(phone);
+            await phone.screenshot({path:'_screens/mobile-sculpture.png'});
+            await phone.locator('#walkClose').click();
             assert.deepEqual(errors,[],'Browser JavaScript errors');
-            console.log('PASS: 16 galleries, 3 birthday rooms, candle interaction, mobile render, invitation and hidden-route checks');
+            console.log('PASS: 16 galleries, 3 birthday rooms, 4 Art World spaces, navigation, candle interaction, mobile render, invitation and hidden-route checks');
           }finally{await browser.close();}
           JS
       - name: Save rendered gallery screenshots
