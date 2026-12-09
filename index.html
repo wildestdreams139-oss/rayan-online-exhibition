@@ -9,50 +9,58 @@
 <meta content="RAYAN — a bilingual private online exhibition of illustration, art-history reinterpretation, photographic studies and after-hours rooms." name="description"/>
 <link href="assets/styles.css" rel="stylesheet"/><link href="assets/v6.css?v=20260929c" rel="stylesheet"/>
 <style id="immersiveStyles">
-/* V8 — immersive gallery, independent of existing collection */
-#immersiveMuseum{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;background:#16191a;color:#f0ebe1;overflow:auto;box-sizing:border-box;font-family:inherit;z-index:9999}
-#immersiveMuseum::backdrop{background:#101112}
+/* V8.1 — contemporary White Cube / Black Box museum */
+#immersiveMuseum{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;background:#f6f6f4;color:#171817;overflow:auto;box-sizing:border-box;font-family:Arial,"Noto Sans SC",sans-serif;z-index:9999}
+#immersiveMuseum::backdrop{background:#e8e8e5}
 #immersiveMuseum *{box-sizing:border-box}
-#immersiveMuseum button,#immersiveMuseum select{font:inherit;color:inherit;background:#242728;border:1px solid #74736b;border-radius:2px;padding:.65rem .9rem;cursor:pointer;min-height:42px;touch-action:manipulation}
-#immersiveMuseum button:disabled{opacity:.35;cursor:default}
-#immersiveMuseum button:focus-visible,#immersiveMuseum select:focus-visible{outline:2px solid #c8b681;outline-offset:3px}
 #immersiveMuseum .im-shell{min-height:100%;display:flex;flex-direction:column;gap:0}
-#immersiveMuseum .im-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,4vw,54px);border-bottom:1px solid #464642;background:#171a1b}
-#immersiveMuseum .im-brand{font-size:11px;letter-spacing:.18em;color:#d1c3a5}
-#immersiveMuseum .im-title{font-size:clamp(18px,3vw,32px);font-weight:400;letter-spacing:.025em;margin:.2rem 0 0;line-height:1.15;color:#f1ede4}
-#immersiveMuseum .im-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-#immersiveMuseum select{max-width:240px;font-size:12px}
-#immersiveMuseum .im-stage{--wall:#ddd2bc;--side:#aaa08f;--floor:#69513b;--frame:#302d27;--ink:#322e29;--light:rgba(255,251,218,.72);--trim:#a59a82;position:relative;isolation:isolate;flex:1;min-height:470px;display:grid;grid-template-columns:minmax(24px,13%) minmax(0,1fr) minmax(24px,13%);grid-template-rows:42px minmax(360px,1fr) 100px;overflow:hidden;background:var(--side)}
-#immersiveMuseum .im-stage[data-theme=ink]{--wall:#d8d1bc;--side:#776650;--floor:#40352c;--frame:#402e21;--trim:#78644b}
-#immersiveMuseum .im-stage[data-theme=classic]{--wall:#64373b;--side:#3e2023;--floor:#3b291d;--frame:#bda16a;--ink:#f7e7ce;--light:rgba(255,218,155,.26);--trim:#95734c}
-#immersiveMuseum .im-stage[data-theme=modern]{--wall:#c6c8c5;--side:#838a8b;--floor:#666b6a;--frame:#25282b;--trim:#969b9b}
-#immersiveMuseum .im-stage[data-theme=star]{--wall:#282321;--side:#150e11;--floor:#352022;--frame:#bba06a;--ink:#f5e6c9;--light:rgba(255,218,155,.25);--trim:#9a7749}
-#immersiveMuseum .im-stage[data-theme=horror]{--wall:#333b3b;--side:#1d2223;--floor:#292929;--frame:#665e4b;--ink:#e0d9c9;--light:rgba(203,220,213,.19);--trim:#696965}
-#immersiveMuseum .im-ceiling{grid-area:1/1/2/4;background:linear-gradient(180deg,#262726,#77766c);clip-path:polygon(0 0,100% 0,87% 100%,13% 100%);position:relative}
-#immersiveMuseum .im-ceiling:after{content:"";position:absolute;left:18%;right:18%;bottom:7px;height:4px;background:#292a26;box-shadow:0 2px 2px #aaa8}
-#immersiveMuseum .im-side{grid-row:1/4;z-index:-1;background:linear-gradient(90deg,#0006,transparent),var(--side)}
-#immersiveMuseum .im-side.left{grid-column:1;clip-path:polygon(0 0,100% 42px,100% calc(100% - 100px),0 100%)}
-#immersiveMuseum .im-side.right{grid-column:3;clip-path:polygon(0 42px,100% 0,100% 100%,0 calc(100% - 100px));background:linear-gradient(270deg,#0006,transparent),var(--side)}
-#immersiveMuseum .im-floor{grid-area:3/1/4/4;clip-path:polygon(13% 0,87% 0,100% 100%,0 100%);background:repeating-linear-gradient(92deg,#0000 0 58px,#0002 59px 61px),repeating-linear-gradient(0deg,#0000 0 23px,#0003 24px 25px),linear-gradient(180deg,#0003,#0000),var(--floor)}
-#immersiveMuseum .im-wall{grid-area:2/2/3/3;background:radial-gradient(ellipse at 30% 12%,var(--light),transparent 53%),radial-gradient(ellipse at 72% 12%,var(--light),transparent 53%),var(--wall);border-bottom:9px solid var(--trim);box-shadow:inset 0 0 44px #0002;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:22px clamp(12px,4vw,60px) 28px;position:relative}
-#immersiveMuseum .im-wallmark{color:var(--ink);font-size:10px;letter-spacing:.18em;text-align:center;opacity:.75;margin:0 0 18px}
-#immersiveMuseum .im-works{display:flex;justify-content:center;align-items:center;gap:clamp(14px,5vw,65px);min-width:0}
-#immersiveMuseum .im-piece{flex:0 1 360px;min-width:0;display:flex;flex-direction:column;align-items:center}
-#immersiveMuseum button.im-art{display:flex;align-items:center;justify-content:center;background:var(--frame);border:0;padding:8px;max-width:100%;box-shadow:5px 12px 20px #0005,inset 0 0 0 2px #ffffff25;border-radius:0;position:relative}
-#immersiveMuseum .im-art img{display:block;width:auto;height:auto;max-width:100%;max-height:clamp(220px,44vh,475px);object-fit:contain;background:#b4afa4;margin:0}
-#immersiveMuseum .im-label{color:var(--ink);font-size:11px;line-height:1.4;letter-spacing:.025em;margin:12px 0 0;max-width:95%;text-align:center}
-#immersiveMuseum .im-label small{display:block;opacity:.7;font-size:10px;margin-top:3px}
+#immersiveMuseum button,#immersiveMuseum select{font:inherit;color:inherit;background:transparent;border:1px solid #d5d5d1;border-radius:0;padding:.7rem 1rem;cursor:pointer;min-height:44px;touch-action:manipulation}
+#immersiveMuseum button:hover:not(:disabled){background:#ecece8}
+#immersiveMuseum button:disabled{opacity:.32;cursor:default}
+#immersiveMuseum button:focus-visible,#immersiveMuseum select:focus-visible{outline:2px solid #65764c;outline-offset:4px}
+#immersiveMuseum .im-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px clamp(18px,5vw,80px);border-bottom:1px solid #deded9;background:#fafaf8}
+#immersiveMuseum .im-brand{font-size:10px;font-weight:700;letter-spacing:.19em;color:#60625c}
+#immersiveMuseum .im-title{font-size:clamp(19px,2.9vw,39px);font-weight:400;letter-spacing:-.035em;margin:.35rem 0 0;line-height:1.1;color:#171817}
+#immersiveMuseum .im-head-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+#immersiveMuseum select{max-width:250px;font-size:12px;background:#fafaf8}
+#immersiveMuseum .im-stage{--wall:#f4f4f0;--side:#dcdedb;--floor:#b8b9b6;--frame:#252624;--ink:#292b27;--light:rgba(255,255,255,.97);--trim:#d5d6d1;--ceiling:#e5e6e2;--recess:#a2a5a0;position:relative;isolation:isolate;flex:1;min-height:530px;display:grid;grid-template-columns:minmax(26px,14%) minmax(0,1fr) minmax(26px,14%);grid-template-rows:64px minmax(380px,1fr) 104px;overflow:hidden;background:var(--side)}
+/* Public collection: one consistent neutral architectural language. */
+#immersiveMuseum .im-stage[data-theme=ink]{--wall:#f4f3ef;--frame:#403e38}
+#immersiveMuseum .im-stage[data-theme=classic]{--wall:#f2f2ef;--frame:#353633}
+#immersiveMuseum .im-stage[data-theme=modern]{--wall:#f8f8f6;--frame:#252624}
+#immersiveMuseum .im-stage[data-theme=star]{--wall:#252624;--side:#161715;--floor:#41413c;--frame:#b5a479;--ink:#eae7de;--light:rgba(255,244,216,.18);--trim:#3c3d36;--ceiling:#262724;--recess:#121310}
+#immersiveMuseum .im-stage[data-theme=horror]{--wall:#262b2b;--side:#171b1b;--floor:#343939;--frame:#555a56;--ink:#e3e7e2;--light:rgba(223,237,233,.12);--trim:#3d4441;--ceiling:#242929;--recess:#131717}
+#immersiveMuseum .im-ceiling{grid-area:1/1/2/4;background:linear-gradient(180deg,var(--ceiling),var(--side));clip-path:polygon(0 0,100% 0,86% 100%,14% 100%);position:relative}
+#immersiveMuseum .im-ceiling:before{content:"";position:absolute;left:16%;right:16%;height:16px;top:12px;transform:perspective(160px) rotateX(-22deg);background:linear-gradient(180deg,var(--recess) 0 20%,#fff 23% 84%,var(--recess) 88%);box-shadow:0 1px 12px #fff5}
+#immersiveMuseum .im-ceiling:after{content:"";position:absolute;left:24%;right:24%;bottom:9px;height:2px;background:var(--recess);opacity:.45}
+#immersiveMuseum .im-side{grid-row:1/4;z-index:-1;background:linear-gradient(90deg,#0000000d,transparent),var(--side)}
+#immersiveMuseum .im-side.left{grid-column:1;clip-path:polygon(0 0,100% 64px,100% calc(100% - 104px),0 100%)}
+#immersiveMuseum .im-side.right{grid-column:3;clip-path:polygon(0 64px,100% 0,100% 100%,0 calc(100% - 104px));background:linear-gradient(270deg,#00000018,transparent),var(--side)}
+#immersiveMuseum .im-floor{grid-area:3/1/4/4;clip-path:polygon(14% 0,86% 0,100% 100%,0 100%);background:linear-gradient(180deg,#00000015,transparent 32%),radial-gradient(ellipse at 50% -18%,#ffffff42,transparent 65%),var(--floor);position:relative}
+#immersiveMuseum .im-floor:before{content:"";position:absolute;inset:0;background:linear-gradient(77deg,transparent 29.8%,#77777725 30%,transparent 30.2%),linear-gradient(103deg,transparent 69.8%,#77777725 70%,transparent 70.2%),linear-gradient(0deg,transparent 40%,#77777720 41%,transparent 42%)}
+#immersiveMuseum .im-wall{grid-area:2/2/3/3;background:radial-gradient(ellipse at 26% 0%,var(--light),transparent 70%),radial-gradient(ellipse at 75% 0%,var(--light),transparent 70%),var(--wall);border-bottom:3px solid var(--trim);box-shadow:inset 0 9px 24px #00000008;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:24px clamp(14px,4vw,75px) 32px;position:relative}
+#immersiveMuseum .im-wallmark{color:var(--ink);font-size:9px;font-weight:600;letter-spacing:.22em;text-align:left;opacity:.56;margin:0 0 24px}
+#immersiveMuseum .im-works{display:flex;justify-content:center;align-items:center;gap:clamp(20px,5vw,90px);min-width:0;flex:1;max-height:68vh}
+#immersiveMuseum .im-piece{flex:0 1 450px;min-width:0;display:flex;flex-direction:column;align-items:center}
+#immersiveMuseum .im-piece:only-child{flex-basis:650px}
+#immersiveMuseum button.im-art{display:flex;align-items:center;justify-content:center;background:var(--frame);border:0;padding:3px;max-width:100%;min-height:0;box-shadow:1px 3px 2px #0002,6px 11px 16px #0002;border-radius:0;position:relative}
+#immersiveMuseum button.im-art:hover{background:var(--frame);box-shadow:2px 4px 5px #0003,8px 14px 21px #0002;transform:translateY(-2px)}
+#immersiveMuseum .im-art img{display:block;width:auto;height:auto;max-width:100%;max-height:clamp(240px,49vh,560px);object-fit:contain;background:#ddd;margin:0}
+#immersiveMuseum .im-label{color:var(--ink);font-size:11px;line-height:1.45;letter-spacing:0;margin:14px 0 0;max-width:100%;text-align:left;align-self:center}
+#immersiveMuseum .im-label small{display:block;opacity:.6;font-size:10px;margin-top:3px}
 #immersiveMuseum .im-empty{color:var(--ink);text-align:center;max-width:280px;margin:20px auto}
-#immersiveMuseum .im-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:13px clamp(12px,4vw,54px);background:#171a1b;border-top:1px solid #424443}
+#immersiveMuseum .im-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px clamp(12px,5vw,80px);background:#fafaf8;border-top:1px solid #deded9}
 #immersiveMuseum .im-nav{display:flex;gap:7px;align-items:center}
-#immersiveMuseum .im-count{font-size:11px;letter-spacing:.08em;color:#d1c3a5;text-align:center}
-#immersiveMuseum .im-help{font-size:10px;color:#aaa9a0;text-align:center;padding:0 8px 10px;background:#171a1b}
-#immersiveMuseum .im-detail{position:fixed;inset:0;background:#111e;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 16px 20px;z-index:5;overflow:auto}
+#immersiveMuseum .im-nav button{font-size:12px}
+#immersiveMuseum .im-count{font-size:10px;font-weight:600;letter-spacing:.12em;color:#64665e;text-align:center}
+#immersiveMuseum .im-help{font-size:10px;color:#71736c;text-align:center;padding:0 8px 12px;background:#fafaf8}
+#immersiveMuseum .im-detail{position:fixed;inset:0;background:#f7f7f5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 16px 20px;z-index:5;overflow:auto}
 #immersiveMuseum .im-detail[hidden]{display:none}
-#immersiveMuseum .im-detail img{max-width:95%;max-height:75vh;object-fit:contain}
-#immersiveMuseum .im-detail button{position:absolute;right:18px;top:14px}
-#immersiveMuseum .im-detail p{font-size:13px;text-align:center;color:#eee;margin:12px}
-@media(max-width:650px){#immersiveMuseum .im-head{padding:10px;align-items:flex-start}#immersiveMuseum .im-head-actions{gap:5px;max-width:47%}#immersiveMuseum .im-head-actions select{width:100%;max-width:100%;padding:7px;font-size:11px}#immersiveMuseum .im-head-actions button{font-size:11px;padding:7px;min-height:36px}#immersiveMuseum .im-stage{grid-template-columns:7% 86% 7%;grid-template-rows:25px minmax(290px,1fr) 56px;min-height:370px}#immersiveMuseum .im-ceiling{clip-path:polygon(0 0,100% 0,93% 100%,7% 100%)}#immersiveMuseum .im-floor{clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}#immersiveMuseum .im-side.left{clip-path:polygon(0 0,100% 25px,100% calc(100% - 56px),0 100%)}#immersiveMuseum .im-side.right{clip-path:polygon(0 25px,100% 0,100% 100%,0 calc(100% - 56px))}#immersiveMuseum .im-wall{padding:15px 10px}#immersiveMuseum .im-art img{max-height:45vh}#immersiveMuseum .im-controls{justify-content:center;padding:9px 8px}#immersiveMuseum .im-count{order:-1;width:100%}#immersiveMuseum .im-nav button{font-size:12px;padding:7px 10px}}
+#immersiveMuseum .im-detail img{max-width:95%;max-height:78vh;object-fit:contain;box-shadow:0 3px 18px #0002}
+#immersiveMuseum .im-detail button{position:absolute;right:18px;top:14px;background:#fff}
+#immersiveMuseum .im-detail p{font-size:12px;text-align:center;color:#333;margin:16px}
+@media(prefers-reduced-motion:no-preference){#immersiveMuseum .im-piece{animation:imWhiteCubeIn .25s ease-out}#immersiveMuseum .im-art{transition:transform .2s,box-shadow .2s}@keyframes imWhiteCubeIn{from{opacity:.35;transform:translateX(5px)}to{opacity:1;transform:translateX(0)}}}
+@media(max-width:650px){#immersiveMuseum .im-head{padding:12px;align-items:flex-start}#immersiveMuseum .im-brand{font-size:8px}#immersiveMuseum .im-head-actions{gap:5px;max-width:47%}#immersiveMuseum .im-head-actions select{width:100%;max-width:100%;padding:7px;font-size:11px}#immersiveMuseum .im-head-actions button{font-size:11px;padding:7px;min-height:36px}#immersiveMuseum .im-stage{grid-template-columns:6% 88% 6%;grid-template-rows:34px minmax(290px,1fr) 64px;min-height:390px}#immersiveMuseum .im-ceiling{clip-path:polygon(0 0,100% 0,94% 100%,6% 100%)}#immersiveMuseum .im-ceiling:before{top:6px;height:9px}#immersiveMuseum .im-floor{clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}#immersiveMuseum .im-side.left{clip-path:polygon(0 0,100% 34px,100% calc(100% - 64px),0 100%)}#immersiveMuseum .im-side.right{clip-path:polygon(0 34px,100% 0,100% 100%,0 calc(100% - 64px))}#immersiveMuseum .im-wall{padding:14px 12px 24px}#immersiveMuseum .im-wallmark{margin-bottom:12px}#immersiveMuseum .im-art img{max-height:49vh}#immersiveMuseum .im-works{max-height:none}#immersiveMuseum .im-controls{justify-content:center;padding:9px 8px}#immersiveMuseum .im-count{order:-1;width:100%}#immersiveMuseum .im-nav button{font-size:11px;padding:7px 9px}}
 </style>
 </head>
 <body>
@@ -310,7 +318,7 @@
 <script src="assets/photo-data-a.js"></script><script src="assets/photo-data-b.js"></script><script src="assets/photo-data-c.js"></script><script src="assets/photo-data-d.js"></script><script src="assets/photo-loader.js"></script>
 <dialog id="immersiveMuseum" aria-labelledby="imTitle">
 <div class="im-shell">
-<header class="im-head"><div><div class="im-brand">RAYAN / VIRTUAL MUSEUM</div><h2 class="im-title" id="imTitle"></h2></div><div class="im-head-actions"><select id="imRoomSelect" aria-label="Gallery / 展厅"></select><button type="button" id="imClose">✕ <span data-en="Browse" data-zh="作品浏览">Browse</span></button></div></header>
+<header class="im-head"><div><div class="im-brand">RAYAN / CONTEMPORARY ART MUSEUM</div><h2 class="im-title" id="imTitle"></h2></div><div class="im-head-actions"><select id="imRoomSelect" aria-label="Gallery / 展厅"></select><button type="button" id="imClose">✕ <span data-en="Browse" data-zh="作品浏览">Browse</span></button></div></header>
 <div class="im-stage" id="imStage"><div class="im-ceiling" aria-hidden="true"></div><div class="im-side left" aria-hidden="true"></div><div class="im-side right" aria-hidden="true"></div><div class="im-floor" aria-hidden="true"></div><div class="im-wall"><p class="im-wallmark" id="imWallmark"></p><div class="im-works" id="imWorks"></div></div></div>
 <div class="im-controls"><div class="im-nav"><button type="button" id="imPrevRoom">« <span data-en="Room" data-zh="上一厅">Room</span></button><button type="button" id="imPrev">← <span data-en="Wall" data-zh="左侧展墙">Wall</span></button></div><div class="im-count" id="imCount" aria-live="polite"></div><div class="im-nav"><button type="button" id="imNext"><span data-en="Wall" data-zh="右侧展墙">Wall</span> →</button><button type="button" id="imNextRoom"><span data-en="Room" data-zh="下一厅">Room</span> »</button></div></div>
 <div class="im-help" data-en="Select a work to look closer · Arrow keys to move · Esc to return" data-zh="点击作品放大 · 方向键移动 · Esc 返回">Select a work to look closer · Arrow keys to move · Esc to return</div>
@@ -335,7 +343,7 @@ function showDetail(card,trigger){
  const img=card.querySelector('img');if(!img)return;
  if(card.classList.contains('artwork')&&typeof closeLightbox==='function'){card.click();closeLightbox();document.body.style.overflow='hidden';}
  q('imDetailImage').src=img.getAttribute('src')||img.currentSrc;q('imDetailImage').alt=img.alt;
- q('imDetailLabel').textContent=card.dataset.title||img.alt;
+ const parts=(card.dataset.title||img.alt).split(' / ');q('imDetailLabel').textContent=zh()?(parts[1]||parts[0]):parts[0];
  detailTrigger=trigger;detail.hidden=false;q('imDetailClose').focus();
 }
 function closeDetail(){detail.hidden=true;q('imDetailImage').removeAttribute('src');if(detailTrigger?.isConnected)detailTrigger.focus();detailTrigger=null;}
@@ -348,8 +356,8 @@ function render(){
  all.slice(page*size,(page+1)*size).forEach(card=>{
  const source=card.querySelector('img'), item=document.createElement('div'),btn=document.createElement('button'),img=document.createElement('img'),label=document.createElement('div'),year=document.createElement('small');
  item.className='im-piece';btn.className='im-art';btn.type='button';img.src=source.getAttribute('src')||source.currentSrc;img.alt=source.alt;img.decoding='async';
- const title=card.dataset.title||source.alt;btn.setAttribute('aria-label',tr('View ','欣赏 ')+title);btn.append(img);btn.addEventListener('click',()=>showDetail(card,btn));
- label.className='im-label';const code=card.dataset.caption?.split(' · ')[0];label.textContent=(code?code+' · ':'')+title;year.textContent='2026';label.append(year);item.append(btn,label);works.append(item);
+ const fullTitle=card.dataset.title||source.alt;const parts=fullTitle.split(' / ');const title=zh()?(parts[1]||parts[0]):parts[0];btn.setAttribute('aria-label',tr('View ','欣赏 ')+title);btn.append(img);btn.addEventListener('click',()=>showDetail(card,btn));
+ label.className='im-label';const code=card.dataset.caption?.split(' · ')[0];label.textContent=title;year.textContent=(code?code+' · ':'')+'2026';label.append(year);item.append(btn,label);works.append(item);
  });
  if(!all.length){const p=document.createElement('p');p.className='im-empty';p.textContent=tr('No works on this wall.','本展墙暂无作品。');works.append(p);}
  q('imWallmark').textContent=tr('RAYAN COLLECTION / WALL ','RAYAN 馆藏 / 展墙 ')+String(page+1).padStart(2,'0');
