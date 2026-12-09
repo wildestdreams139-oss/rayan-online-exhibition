@@ -1,0 +1,122 @@
+name: Browser smoke test — RAYAN 3D museum
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'assets/app.js', '.github/workflows/museum-browser-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare local exhibition
+        run: |
+          mkdir -p _test
+          unzip -q -o RAYAN_site_payload.zip -d _test
+          if [ -d v6-overlay ]; then rsync -a v6-overlay/ _test/; fi
+          cp index.html _test/index.html
+          mkdir -p _test/assets
+          rsync -a assets/ _test/assets/
+          if [ -f .site-assets/stars-v71.zip.b64 ]; then
+            mkdir -p _test/assets/images/curated
+            base64 -d .site-assets/stars-v71.zip.b64 > /tmp/stars-test.zip
+            unzip -q -o /tmp/stars-test.zip -d _test/assets/images/curated
+          fi
+          cp archive.html invitation.html opening-night.html _test/
+          python scripts/polish-v71.py _test
+          npm install --no-audit --no-fund --no-save --no-package-lock three@0.169.0 playwright@1.51.1
+          if ! command -v google-chrome >/dev/null && ! command -v chromium >/dev/null; then npx playwright install chromium --with-deps; fi
+      - name: Render all public and unlocked galleries
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _screens
+          python -m http.server 8765 --bind 127.0.0.1 --directory _test >/tmp/rayan-server.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium || true)"
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import { readFileSync } from 'node:fs';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+          const three=readFileSync('node_modules/three/build/three.module.js');
+          const pub=['origin','room01','room02','room03','room04','room05','room06','room07','room08','photo09a','photo09b','photo09c','photo09d'];
+          const errors=[];
+          async function createPage(mobile=false){
+            const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1365,height:900},deviceScaleFactor:1,hasTouch:mobile,isMobile:mobile,reducedMotion:'reduce'});
+            page.on('pageerror',e=>errors.push(e.message));
+            await page.route('**/*',route=>{const url=route.request().url();if(url==='https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js')return route.fulfill({status:200,contentType:'application/javascript',headers:{'Access-Control-Allow-Origin':'*'},body:three});if(url.startsWith('http://127.0.0.1:8765')||url.startsWith('data:'))return route.continue();return route.abort();});
+            await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
+            const code=await page.evaluate(()=>Object.keys(CONFIG.invitations).find(k=>CONFIG.invitations[k].curator));
+            await page.locator('#accessCode').fill(code);
+            await page.locator('#accessForm').evaluate(f=>f.requestSubmit());
+            await page.waitForFunction(()=>!document.querySelector('#museum').classList.contains('is-hidden'),{},{timeout:15000});
+            return page;
+          }
+          async function ready(page){await page.waitForFunction(()=>document.querySelector('#walkViewport').dataset.sceneReady==='true'&&!document.querySelector('#rayanWalk3D .walk-note')?.offsetParent,{},{timeout:30000});}
+          async function visit(page,id,shot=false){
+            await page.locator('#walkRoomSelect').selectOption(id);
+            await ready(page);
+            await page.waitForTimeout(900);
+            assert.notEqual(await page.locator('#walkViewport').getAttribute('data-texture-error'),'true','Texture failed in '+id);
+            if(shot)await page.screenshot({path:'_screens/'+id+'.png'});
+            console.log('RENDERED',id);
+          }
+          try{
+            const page=await createPage();
+            await page.evaluate(()=>window.rayanOpen3D());
+            await ready(page);
+            assert.equal(await page.locator('#walkRoomSelect option').count(),13);
+            for(const id of pub)await visit(page,id,['room01','room05','room06','room08'].includes(id));
+            await page.locator('#walkClose').click();
+            await page.evaluate(()=>{document.querySelector('#secretCode').value=CONFIG.secretWord;document.querySelector('#secretForm').requestSubmit();});
+            await page.waitForFunction(()=>!document.querySelector('#starlight').classList.contains('is-hidden'));
+            assert.equal(await page.locator('#secretroom').evaluate(x=>x.classList.contains('is-hidden')),true);
+            await page.locator('#horrorDoorButton').evaluate(x=>x.click());
+            await page.waitForFunction(()=>!document.querySelector('#secretroom-b').classList.contains('is-hidden'));
+            await page.evaluate(()=>window.rayanOpen3D());
+            await ready(page);
+            assert.equal(await page.locator('#walkRoomSelect option').count(),16);
+            for(const id of ['starlight','secretroom','secretroom-b'])await visit(page,id,id==='starlight');
+            await page.locator('#walkClose').click();
+            await page.evaluate(()=>window.rayanOpen3D('birthday'));
+            await ready(page);
+            assert.equal(await page.locator('#walkRoomSelect option').count(),3);
+            for(const id of ['birthday01','birthday02','birthday03']){
+              await visit(page,id,true);
+              if(id==='birthday02'){
+                await page.locator('#walkCelebrate').click();
+                assert.match(await page.locator('#walkHud').textContent(),/candles are lit|蜡烛已点亮/);
+                await page.locator('#walkCelebrate').click();
+                assert.match(await page.locator('#walkHud').textContent(),/Happy birthday|生日快乐/);
+              }
+            }
+            await page.locator('#walkClose').click();
+            await page.close();
+            const phone=await createPage(true);
+            await phone.evaluate(()=>window.rayanOpen3D());
+            await ready(phone);
+            await visit(phone,'room06');
+            await phone.screenshot({path:'_screens/mobile-classical.png'});
+            await phone.locator('#walkGuide').click();
+            await phone.waitForTimeout(900);
+            await phone.locator('#walkClose').click();
+            await phone.evaluate(()=>window.rayanOpen3D('birthday'));
+            await ready(phone);
+            await phone.screenshot({path:'_screens/mobile-birthday.png'});
+            await phone.locator('#walkClose').click();
+            assert.deepEqual(errors,[],'Browser JavaScript errors');
+            console.log('PASS: 16 galleries, 3 birthday rooms, candle interaction, mobile render, invitation and hidden-route checks');
+          }finally{await browser.close();}
+          JS
+      - name: Save rendered gallery screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: museum-browser-screenshots
+          path: _screens/
+          if-no-files-found: warn
+          retention-days: 7
