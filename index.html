@@ -106,6 +106,49 @@
 <style id="birthdayStyles">.birthday-feature{position:relative;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:2rem;background:#e7e8d9;color:#222920;padding:clamp(35px,7vw,100px);min-height:360px;overflow:hidden}.birthday-kicker,.birthday-index{font-size:10px;letter-spacing:.15em;font-weight:600;color:#5a6552}.birthday-copy h2{font-family:Arial,sans-serif;font-size:clamp(35px,7vw,100px);letter-spacing:-.07em;line-height:.9;font-weight:750;color:#263226;margin:24px 0}.birthday-copy h2 span{color:#879b64}.birthday-copy p{font-size:15px;color:#4e5a49}.birthday-copy button{font-size:12px;letter-spacing:.07em;font-weight:700;border:0;background:#303f2c;color:#fff;padding:15px 22px;cursor:pointer;min-height:48px;margin:14px 0 24px}.birthday-mark{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1;max-width:330px;width:100%;margin:auto;border-radius:50%;background:#d2d9bd;color:#405435;box-shadow:inset 0 0 0 1px #a6b391}.birthday-mark b{font:700 clamp(75px,14vw,180px)/.9 Arial;letter-spacing:-.12em;margin-right:12px}.birthday-mark small{font:600 10px Arial;letter-spacing:.2em;margin-top:18px}.birthday-mark span{position:absolute;font-size:30px;top:20%;right:18%;color:#fbf7df}.birthday-mark span:nth-child(2){top:25%;left:12%;right:auto;font-size:23px}.birthday-mark span:nth-child(3){top:auto;bottom:19%;right:14%;font-size:21px}#rayanWalk3D #walkCelebrate{background:#415c37;color:white;border-color:#415c37;font-weight:600}#rayanWalk3D #walkCelebrate[hidden]{display:none!important}@media(max-width:650px){.birthday-feature{padding:35px 20px;grid-template-columns:1fr;gap:20px}.birthday-mark{max-width:165px;grid-row:1}.birthday-copy h2{font-size:49px}.birthday-index{font-size:8px}#rayanWalk3D #walkCelebrate{width:100%}}</style>
 <style id="worldStyles">.world-feature{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(25px,5vw,80px);padding:clamp(40px,7vw,105px);background:#edece3;color:#283329}.world-kicker{font-size:10px;font-weight:700;letter-spacing:.17em;color:#727d69}.world-lead h2{font:700 clamp(52px,9vw,128px)/.84 Arial,sans-serif;letter-spacing:-.085em;margin:22px 0;color:#27352a}.world-lead h2 span{color:#91a16f}.world-lead p{color:#525e4e;margin:23px 0}.world-lead button{border:0;background:#354a34;color:#fff;font-size:12px;font-weight:600;letter-spacing:.06em;min-height:48px;padding:13px 22px;cursor:pointer}.world-entries{display:grid;gap:0;border-top:1px solid #bfc7b7}.world-entries button{display:grid;grid-template-columns:42px 1fr 24px;align-items:center;gap:10px;text-align:left;background:transparent;color:#27372c;border:0;border-bottom:1px solid #bfc7b7;cursor:pointer;padding:24px 4px}.world-entries button:hover{background:#e0e4d7}.world-entries span{font-size:10px;letter-spacing:.12em;color:#6e7b67}.world-entries strong{font-weight:500;font-size:clamp(17px,2vw,27px)}.world-entries i{font-style:normal;text-align:right}#rayanWalk3D #walkHub{background:#e5e9dc;color:#354b35;border-color:#bfc9b6}#rayanWalk3D #walkHub[hidden]{display:none!important}@media(max-width:650px){.world-feature{grid-template-columns:1fr;padding:40px 20px;gap:28px}.world-lead h2{font-size:70px}.world-entries button{padding:17px 4px}#rayanWalk3D #walkHub{font-size:10px}}</style>
 <style id="museumV11Styles">#rayanWalk3D .museum-camera-tools{position:absolute;top:12px;right:12px;z-index:8;display:flex;gap:6px}#rayanWalk3D #walkPhoto{background:#e4e8da;color:#374a35;border-color:#bec9b6}#rayanWalk3D #walkQuality[aria-pressed=true]{background:#354b35;color:white}#rayanWalk3D.museum-photo-mode .walk-head,#rayanWalk3D.museum-photo-mode .walk-foot,#rayanWalk3D.museum-photo-mode .walk-hud,#rayanWalk3D.museum-photo-mode .walk-map,#rayanWalk3D.museum-photo-mode .walk-crosshair,#rayanWalk3D.museum-photo-mode .walk-pad,#rayanWalk3D.museum-photo-mode .walk-turn{display:none!important}#rayanWalk3D.museum-photo-mode .walk-viewport{height:100%}#rayanWalk3D.museum-photo-mode .museum-camera-tools button{background:#f8f7f0e8;font-size:11px}#rayanWalk3D #walkQuality{font-size:11px}@media(max-width:650px){#rayanWalk3D .walk-actions{max-width:57%}#rayanWalk3D #walkQuality{font-size:10px}#rayanWalk3D .walk-foot{gap:4px;justify-content:space-between}#rayanWalk3D .walk-foot button{font-size:10px;padding:7px 8px;min-height:34px}}</style>
+<style id="previewMobileRefinement">
+/* Mobile ticket and exhibition layout: prevent intrinsic grid sizing from clipping the access form. */
+#gate{width:100%;min-width:0;grid-template-columns:minmax(0,1fr);padding-inline:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+#gate .gate-shell,#gate .gate-card,#gate .access-form,#gate .access-row,#gate .gate-actions,#gate .gate-meta{min-width:0;max-width:100%}
+#gate .gate-card{overflow-wrap:anywhere}
+#gate .access-row input{flex:1 1 0;width:0;min-width:0}
+#gate .access-row button{flex:0 0 auto;white-space:nowrap;min-height:44px}
+#gate .gate-identity .eyebrow{min-width:0;overflow-wrap:normal}
+#gate .museum-mark{flex:none}
+#gate .gate-actions .serial{max-width:100%;white-space:normal}
+#gate .gate-shell{justify-self:center}
+@media(max-width:900px){#gate .gate-shell{grid-template-columns:minmax(0,1fr);width:min(100%,560px)}}
+@media(max-width:640px){
+ #gate{padding-top:max(74px,calc(env(safe-area-inset-top) + 58px));padding-bottom:max(24px,env(safe-area-inset-bottom));align-content:center}
+ #gate .gate-card{padding:28px clamp(15px,5vw,24px)}
+ #gate h1{font-size:clamp(45px,15vw,88px);line-height:.9;margin:24px 0 10px}
+ #gate .subtitle{font-size:clamp(12px,4vw,20px);letter-spacing:.105em;line-height:1.4}
+ #gate .gate-identity{gap:10px}
+ #gate .museum-mark{width:34px;height:34px}
+ #gate .eyebrow{font-size:9px;line-height:1.55;letter-spacing:.12em}
+ #gate .ticket-line{margin:24px 0 14px}
+ #gate .gate-meta{font-size:10px;gap:8px}
+ #gate .access-form{margin-top:25px}
+ #gate .access-form label{font-size:10px;line-height:1.5}
+ #gate .access-row{gap:10px}
+ #gate .access-row input{font-size:16px;letter-spacing:.09em}
+ #gate .access-row button{font-size:10px;padding:0 2px;letter-spacing:.08em}
+ #gate .gate-actions{gap:8px;margin-top:18px}
+ #gate .serial{margin-top:16px;font-size:9px;letter-spacing:.07em}
+ #worldIntro,#birthdayIntro{grid-template-columns:minmax(0,1fr);width:100%}
+ .world-lead,.world-entries,.birthday-copy{min-width:0}
+ .world-lead h2{font-size:clamp(44px,16vw,70px)}
+ .birthday-copy h2{font-size:clamp(32px,10vw,49px);overflow-wrap:anywhere}
+ #rayanWalk3D .walk-head{flex-wrap:wrap;gap:6px}
+ #rayanWalk3D .walk-actions{max-width:none;width:100%;justify-content:flex-start;flex-wrap:wrap}
+ #rayanWalk3D .walk-actions select{width:auto;flex:1 1 100%;max-width:100%;min-height:36px}
+ #rayanWalk3D .walk-actions button{flex:1 1 auto;min-height:36px}
+ #rayanWalk3D .walk-turn{bottom:max(10px,env(safe-area-inset-bottom))}
+ #rayanWalk3D .walk-pad{bottom:max(10px,env(safe-area-inset-bottom))}
+ #rayanWalk3D .walk-foot{flex-wrap:wrap}
+}
+#gate input:focus-visible,#gate button:focus-visible{outline:2px solid #a7d650;outline-offset:3px}
+</style>
 </head>
 <body>
 <div id="grain"></div><button aria-label="Switch language" class="language-toggle" id="languageToggle" type="button">中文</button>
@@ -128,7 +171,7 @@
 <form autocomplete="off" class="access-form" id="accessForm">
 <label data-en="INVITATION / ACCESS CODE" data-zh="邀请函 / 入场密码" for="accessCode">INVITATION / ACCESS CODE</label>
 <div class="access-row">
-<input aria-label="Access code" data-ph-en="RAY-••••-•••" data-ph-zh="输入入场密码" id="accessCode" inputmode="text" placeholder="RAY-••••-•••" type="password"/>
+<input aria-label="Access code" data-ph-en="RAY-••••-•••" data-ph-zh="输入入场密码" id="accessCode" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" placeholder="RAY-••••-•••" type="password"/>
 <button data-en="VALIDATE" data-zh="验证入场" type="submit">VALIDATE</button>
 </div>
 <p class="gate-message" data-en="Present the code printed on your invitation." data-zh="请输入邀请函上的入场密码。" id="gateMessage">Present the code printed on your invitation.</p>
@@ -153,7 +196,7 @@
 <div class="opening-copy" data-en="THE DOORS ARE OPEN" data-zh="展览入口已开启">THE DOORS ARE OPEN</div>
 </div>
 </div>
-<main class="museum is-hidden" data-edition="V7.1 STARLIGHT" id="museum">
+<main class="museum is-hidden" data-edition="V8 PREVIEW · MOBILE REFINEMENT" id="museum">
 <header class="topbar">
 <a class="brand" href="#foyer"><img alt="" src="assets/rayan-mark.svg"/> RAYAN / 2026</a>
 <nav aria-label="Museum rooms" class="room-nav"><a data-en="FOYER" data-zh="序厅" href="#foyer">FOYER</a><a data-en="01" data-zh="01" href="#room01">01</a><a data-en="02" data-zh="02" href="#room02">02</a><a data-en="03" data-zh="03" href="#room03">03</a><a data-en="04" data-zh="04" href="#room04">04</a><a data-en="05" data-zh="05" href="#room05">05</a><a data-en="06" data-zh="06" href="#room06">06</a><a data-en="07" data-zh="07" href="#room07">07</a><a data-en="08" data-zh="08" href="#room08">08</a><a data-en="09" data-zh="09" href="#photo09a">09</a><a data-en="10" data-zh="10" href="#special">10</a><a data-en="CHECK-IN" data-zh="打卡" href="#photospot">CHECK-IN</a><a data-en="BOOK" data-zh="留言" href="#guestbook">BOOK</a><a data-en="EXIT" data-zh="出口" href="#exit">EXIT</a></nav>
@@ -905,7 +948,14 @@ function lateWestern(id){
  }
  if(roc){
   for(const z of [-3.4,3.4]){const oval=ring(scene,p.frame,0,H-.18,z,1.30,.035,Math.PI/2);oval.scale.set(1.65,.76,1);const lamp=ell(scene,0xffefd6,0,H-.26,z,.58,.09,.42);lamp.material.emissive.set(0xffe5b4);lamp.material.emissiveIntensity=.55;}
-  for(const x of [-3.2,3.2]){const y=museumPlinth(x,-4.85,.46,.65,p.stone);const g=new T.Group();g.position.set(x,y,-4.85);scene.add(g);lathe(g,0xe8ddca,0,0,0,[[.13,0],[.22,.08],[.27,.35],[.19,.54],[.24,.62],[.20,.66]],{roughness:.32});registerWork(g,x<0?['Porcelain Study I','瓷器习作 I']:['Porcelain Study II','瓷器习作 II'],x<0?'W.05':'W.06',x,-4.85,2.4);}
+  for(const x of [-3.2,3.2]){const y=museumPlinth(x,-4.85,.46,.65,p.stone);const g=new T.Group();g.position.set(x,y,-4.85);scene.add(g);const left=x<0;
+  const profile=left?[[.13,0],[.20,.06],[.28,.22],[.25,.40],[.14,.56],[.15,.69],[.19,.73],[.15,.75]]:[[.15,0],[.22,.07],[.23,.20],[.33,.36],[.30,.47],[.19,.57],[.25,.62],[.23,.67]];
+  lathe(g,left?0xece7db:0xcbdcd3,0,0,0,profile,{roughness:.26});
+  const rim=ring(g,0xb79a5e,0,left?.735:.65,0,left?.17:.235,.012,Math.PI/2);rim.material.metalness=.65;
+  for(let j=0;j<12;j++){const a=j*Math.PI/6,r=left?.272:.322,petal=ell(g,left?0xa0b5a4:0xe5dcc1,Math.sin(a)*r,left?.24:.37,Math.cos(a)*r,.036,.071,.015);petal.rotation.y=a;petal.rotation.z=(j%2?-.28:.28);}
+  const foot=ring(g,0xb79a5e,0,.065,0,left?.19:.212,.009,Math.PI/2);foot.material.metalness=.6;
+  registerWork(g,left?['Porcelain Study I','瓷器习作 I']:['Porcelain Study II','瓷器习作 II'],left?'W.05':'W.06',x,-4.85,2.4);
+  workLabel(x,-4.03,0,left?tr('Porcelain Study I','瓷器习作 I'):tr('Porcelain Study II','瓷器习作 II'),left?'W.05':'W.06',false);}
  }else{
   for(const z of [-3.8,0,3.8]){makeBox(7.3,.10,2.8,p.trim,0,H-.14,z);makeBox(6.92,.04,2.43,0xf4fbf5,0,H-.22,z,false);for(const x of [-2.2,0,2.2])makeBox(.055,.055,2.43,p.trim,x,H-.25,z);}
   for(const side of [-1,1])softPatch(4.0,3.6,side*4.91,2.3,-.1,-side*Math.PI/2,'rgba(255,255,237,.48)',.65,true);
