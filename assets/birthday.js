@@ -125,15 +125,12 @@
   subtitle.dataset.zh='生日特别展 · '+rooms[arrival][1];
   subtitle.textContent=tr(subtitle.dataset.en,subtitle.dataset.zh);
   const intro=gate.querySelector('#gateMessage');
-  intro.dataset.en='Enter your curator code to preview the birthday exhibition.';
-  intro.dataset.zh='输入策展人入场码，直达生日特别展。';
+  intro.dataset.en='Scan your VVIP ticket or enter the code printed on it.';
+  intro.dataset.zh='请扫描 VVIP 票上的二维码，或在这里输入票面入场码。';
   intro.textContent=tr(intro.dataset.en,intro.dataset.zh);
   gate.classList.add('bd-ticket');
-  const caption=document.createElement('span');
-  caption.dataset.en='PRIVATE BIRTHDAY PREVIEW';
-  caption.dataset.zh='生日特别展 · 私人预览';
-  caption.textContent=tr(caption.dataset.en,caption.dataset.zh);
-  byId('scheduleText').after(caption);
+  const serial=gate.querySelector('.serial');
+  if(serial) serial.textContent='RAYAN · VVIP  /  20.12.2026';
   function enter(){
     if(!canEnter() || !sequence.classList.contains('is-hidden')) return;
     watcher.disconnect();

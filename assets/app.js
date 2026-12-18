@@ -4,31 +4,40 @@
 const CONFIG = {
   // PREVIEW = always open for testing. Change to LIVE when your final date/time is ready.
   mode: 'LIVE', // PREVIEW | LIVE
-  openAt: '2026-09-27T19:00:00+08:00',
-  closeAt: '2026-09-27T23:30:00+08:00',
-  displaySchedule: '27 SEP 2026 · 19:00–23:30 CST · PRIVATE VIEW',
+  openAt: '2026-12-20T00:00:00+08:00',
+  closeAt: '2026-12-21T00:00:00+08:00',
+  displaySchedule: '20 DEC 2026 · 00:00–24:00 · BEIJING (UTC+8)',
   openingEditionMinutes: 90,
   secretWord: 'FROG',
   clueAfterUniqueArtworks: 4,
   roomsForCompletion: 8,
   // Client-side invitation gate = ceremony/privacy layer, not bank-grade security.
   invitations: {
-    'CURATOR2026': {name:'CURATOR', number:'000', curator:true},
-    'RAYAN0922': {name:'OPEN INVITE', number:null},
-    'OPENING2026': {name:'VIP OPENING GUEST', number:null, vip:true},
-    'RAY-8F2K-001': {name:'GUEST 01', number:'001'},
-    'RAY-3M7Q-002': {name:'GUEST 02', number:'002'},
-    'RAY-9D4N-003': {name:'GUEST 03', number:'003'},
-    'RAY-2P6X-004': {name:'GUEST 04', number:'004'},
-    'RAY-7K3V-005': {name:'GUEST 05', number:'005'},
-    'RAY-5T8B-006': {name:'GUEST 06', number:'006'},
-    'RAY-4H9C-007': {name:'GUEST 07', number:'007'},
-    'RAY-6W2J-008': {name:'GUEST 08', number:'008'},
-    'RAY-1Q5R-009': {name:'GUEST 09', number:'009'},
-    'RAY-8L3A-010': {name:'GUEST 10', number:'010'},
-    'RAY-2C7M-011': {name:'GUEST 11', number:'011'},
-    'RAY-9V4E-012': {name:'GUEST 12', number:'012'}
-  }
+    'CURATOR2026': {name:'CURATOR', number:'000', curator:true}
+  },
+  // Ticket numbers correspond to positions. No plain guest keys in the static site.
+  vvip: [
+    'c8d6f887beef1d08f39f3812e9736cfa806e2c0beadf1301557f3e7c727c6e0c',
+    'caf4594f03bb4889d59e54670e33d9ab5e20dad9408b097b9bb6539b5fb04bcd',
+    'cec11ece61a3ea2b7e77bdc1a21cfda8c0bf0b1794345022d58ccf8a24f3f71a',
+    'b99cb9067d2cb56a7ea4d8f26ca2f7e6192affbfe57f136e829c47324c8da56a',
+    '07e0736ea3de9a894d85dbd3076c86242d249f1ee7896aff9629d913a206a509',
+    '293b176433142b232c42e487cebb0aafb1505b3f9380d446063943ea78395ea8',
+    'c49f3a0c4dcaa91f747137215e3c774205754e7e6f13c1c3b8bcbb59f63c114d',
+    'd61fe1473dfe19ae6b0381f48557db3d80c2d6ad641aa3b0061f0070d8d6f835',
+    '1e0b2478b99d42df034e732d2659033fee9dc3947180e1e29dd39008a8939dc4',
+    'daca8b28d6aa6303ca45b06f2f00dc15767911b74763387e0a81b5a63e94795a',
+    '448f85c70aaa009fa1ae647ed592d112d76b92b62a10e5f1aa4f85f9fb2bade1',
+    'ac398ad5020c1368f525e2a5e93535355b78e2cdf5626fb92c2a0660f9e0783e',
+    'b26e644eed5211b0f4c6416c145082b6f2a69d55d1d82471eb21ce3d3de4b70f',
+    '9a649ef8e7193482be2df291900994440e98cbf57440daac64b8c3ec49aa2ec2',
+    '02aea3cdec583c9ec7cf6b895f05b0d0f27284140243f45233af13f58c3029a8',
+    '7f26cc7df22b101e03dfa539a134767759f94887da7412fa9764dbb5edb57647',
+    '0b533957ac374239dad18d6d9cdd85223a938ce108eaca466ad80797ca4b8afe',
+    '326b53c220f54aba51bd061881997664a5b534f5fd83958f395dba070a55f0b3',
+    '9eb57f1ba5499b4a4e64b5e844605512a8569e4e16b774481ef5a2d06ab4d054',
+    'a3c8164c3f0577c410144faf93190bb4eed41be449c5406a87c70946904782d8'
+  ]
 };
 
 const $ = (s, root=document) => root.querySelector(s);
@@ -46,7 +55,7 @@ function scheduleState(guest=null){
   if(CONFIG.mode==='PREVIEW' || guest?.curator) return 'open';
   const now=Date.now(), open=Date.parse(CONFIG.openAt), close=Date.parse(CONFIG.closeAt);
   if(now<open) return 'before';
-  if(now>close) return 'closed';
+  if(now>=close) return 'closed';
   return 'open';
 }
 function formatCountdown(ms){
@@ -54,61 +63,96 @@ function formatCountdown(ms){
   const d=Math.floor(t/86400), h=Math.floor((t%86400)/3600), m=Math.floor((t%3600)/60), s=t%60;
   return `${d}D ${String(h).padStart(2,'0')}H ${String(m).padStart(2,'0')}M ${String(s).padStart(2,'0')}S`;
 }
+function bilingual(el,en,zh){
+  el.dataset.en=en;
+  el.dataset.zh=zh;
+  const value=document.documentElement.lang.startsWith('zh')?zh:en;
+  if(el.textContent!==value) el.textContent=value;
+}
+function clearAdmission(){
+  session.set('rayanGuest',null);
+  session.set('rayanAccess',false);
+}
 function refreshSchedule(){
   const el=$('#scheduleText'); if(!el) return;
-  if(CONFIG.mode==='PREVIEW'){ el.textContent='PRIVATE PREVIEW · OPEN NOW'; return; }
   const state=scheduleState();
-  if(state==='before') el.textContent=`DOORS OPEN IN ${formatCountdown(Date.parse(CONFIG.openAt)-Date.now())}`;
-  else if(state==='open') el.textContent=CONFIG.displaySchedule;
-  else el.textContent='THE EXHIBITION IS NOW CLOSED · ARCHIVE AVAILABLE';
+  const guest=currentGuest();
+  if(guest && !guest.curator && state!=='open' && session.get('rayanAccess')){
+    clearAdmission();
+    if(!$('#museum')?.classList.contains('is-hidden')){ location.reload(); return; }
+  }
+  const left=formatCountdown(Date.parse(CONFIG.openAt)-Date.now());
+  const en=state==='before'?'DOORS OPEN IN '+left:state==='open'?'OPEN NOW':'EXHIBITION CLOSED';
+  const zh=state==='before'?'距开馆 '+left.replace('D',' 天').replace('H',' 时').replace('M',' 分').replace('S',' 秒'):state==='open'?'正在开放':'本次展览已闭馆';
+  bilingual(el, CONFIG.displaySchedule+'\n'+en,'2026 年 12 月 20 日 · 00:00–24:00 · 北京时间\n'+zh);
+  if(state==='open' && waitingTicket){
+    const key=waitingTicket;
+    waitingTicket='';
+    if($('#accessCode')?.value===key) admit(key);
+  }
 }
-setInterval(refreshSchedule,1000); refreshSchedule();
+let waitingTicket='';
+setInterval(refreshSchedule,1000);
+refreshSchedule();
 
 function normalizeCode(v){ return v.trim().toUpperCase(); }
-function randomVisitorNo(){ return String(Math.floor(100+Math.random()*899)); }
-function resolveGuest(code){
-  const base=CONFIG.invitations[code];
-  if(!base) return null;
-  const g={...base, code};
-  if(!g.number){
-    const remembered=storage.get('rayanOpenInviteNumber');
-    g.number=remembered || randomVisitorNo();
-    if(!remembered) storage.set('rayanOpenInviteNumber',g.number);
-  }
-  return g;
+async function resolveGuest(code){
+  if(Object.hasOwnProperty.call(CONFIG.invitations,code)) return {...CONFIG.invitations[code]};
+  const key=code.replace(/[\s-]/g,'');
+  if(!/^[A-Z2-9]{12}$/.test(key)) return null;
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key));
+  const hash=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+  const i=CONFIG.vvip.indexOf(hash);
+  if(i<0) return null;
+  return {name:'VVIP',vip:true,number:String(i+1).padStart(2,'0'),edition:'birthday-20261220'};
 }
-
-function visitorDate(){ return new Date().toLocaleDateString(undefined,{year:'numeric',month:'short',day:'2-digit'}).toUpperCase(); }
+function visitorDate(){ return new Date().toLocaleDateString(undefined,{timeZone:'Asia/Shanghai',year:'numeric',month:'short',day:'2-digit'}).toUpperCase(); }
 function currentGuest(){ return session.get('rayanGuest'); }
 
-// VIP / electronic-invitation context
 const urlParams=new URLSearchParams(location.search);
-if(urlParams.get('vip')==='1' || urlParams.get('vip')==='opening-night'){
-  $('#vipRibbon')?.classList.remove('is-hidden');
-}
-const invitedCode=urlParams.get('code');
-if(invitedCode && $('#accessCode')) $('#accessCode').value=invitedCode.toUpperCase();
-
+const scannedPass=new URLSearchParams(location.hash.slice(1)).get('pass');
+const invitedCode=scannedPass || urlParams.get('code');
 const accessForm=$('#accessForm');
-if(accessForm) accessForm.addEventListener('submit',(e)=>{
-  e.preventDefault();
-  const code=normalizeCode($('#accessCode').value);
-  const guest=resolveGuest(code);
+if(invitedCode && $('#accessCode')) $('#accessCode').value=invitedCode.toUpperCase();
+if(scannedPass){
+  clearAdmission();
+  history.replaceState(null,'',location.pathname+location.search);
+}
+let validating=false;
+async function admit(raw){
+  if(validating) return;
+  validating=true;
+  waitingTicket='';
   const msg=$('#gateMessage');
-  if(!guest){ msg.textContent='Invitation not recognized. Please check the code on your ticket.'; msg.className='gate-message error'; return; }
+  const show=(type,en,zh)=>{ msg.className='gate-message '+type; bilingual(msg,en,zh); };
+  let guest;
+  try{ guest=await resolveGuest(normalizeCode(raw)); }
+  catch{ show('error','Please open this ticket in Safari or Chrome.','请用 Safari 或 Chrome 打开这张门票。'); return; }
+  finally{ validating=false; }
+  if(!guest){show('error','Please check the entry code on your ticket.','请核对票上的入场码。');return;}
   const state=scheduleState(guest);
+  const id=guest.name+' '+guest.number;
   if(state==='before'){
-    msg.textContent=`Your ticket is valid, but the doors are not open yet. ${$('#scheduleText').textContent}`;
-    msg.className='gate-message error'; return;
+    waitingTicket=raw;
+    show('ok',id+' verified. Keep this page open or scan again on 20 December at 00:00 Beijing time.',id+' 验票成功。保持页面打开，或在北京时间 12 月 20 日零点起重新扫码入场。');
+    return;
   }
   if(state==='closed'){
-    msg.textContent='Your ticket is valid. The live exhibition has closed; the archive remains available.';
-    msg.className='gate-message error'; return;
+    show('error','This event has ended. You can still visit the archive.','生日展已结束，仍可查看展览档案。');
+    return;
   }
-  msg.textContent=`Ticket validated · ${guest.name} · № ${guest.number}`; msg.className='gate-message ok';
+  show('ok','Welcome · '+id,'欢迎入场 · '+id);
   session.set('rayanGuest',guest);
   session.set('rayanAccess',true);
+  if(guest.vip && urlParams.get('tour')!=='birthday'){
+    location.replace('./?tour=birthday');
+    return;
+  }
   playOpeningSequence(guest);
+}
+if(accessForm) accessForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  admit($('#accessCode').value);
 });
 
 $('#viewArchive')?.addEventListener('click',()=>{ location.href='archive.html'; });
@@ -461,4 +505,15 @@ $$('.fragment').forEach(btn=>btn.addEventListener('click',()=>{
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeLightbox(); closeMap(); closePassport(); } });
 
 // Restore only after the gallery handlers, passport and observers are initialized.
-if(session.get('rayanAccess') && currentGuest()) openMuseum();
+if(!scannedPass && session.get('rayanAccess') && currentGuest()){
+  const g=currentGuest();
+  if((g.curator || g.edition==='birthday-20261220') && scheduleState(g)==='open') openMuseum();
+  else clearAdmission();
+}
+if(scannedPass) window.addEventListener('DOMContentLoaded',()=>admit(scannedPass),{once:true});
+window.addEventListener('hashchange',()=>{
+  if(new URLSearchParams(location.hash.slice(1)).has('pass')) location.reload();
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) refreshSchedule();});
+window.addEventListener('pageshow',refreshSchedule);
+
