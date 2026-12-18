@@ -144,3 +144,13 @@
 @media(max-width:490px){
   #museum .brand{font-size:0;gap:0;letter-spacing:0}
 }
+
+/* Overlay controls take priority over the persistent language switch. */
+#lightbox,#museumMap,#passportPanel{z-index:1500;overflow:auto}
+.lightbox-close{z-index:2;position:fixed;top:max(9px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:46px;height:46px;line-height:1;display:grid;place-items:center;border-radius:50%;background:#0c0f0cdc}
+@media(max-width:640px){
+  .lightbox-inner{grid-template-columns:minmax(0,1fr);gap:16px}
+  .lightbox-inner img{max-height:64svh}
+  .lightbox-title{font-size:20px}
+  .lightbox-info{padding-bottom:0}
+}

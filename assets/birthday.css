@@ -1,0 +1,72 @@
+/* Birthday special: room views for browsers with WebGL disabled. */
+#gate.bd-ticket #scheduleText{display:none}
+#birthdayIntro{scroll-margin-top:62px}
+#birthdayIntro #birthdayLightOpen{color:#303f2c;border:1px solid #819174;background:transparent;margin-left:8px}
+#birthdayStill{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;border:0;padding:0;color:#253127;background:#f6f5ee;overflow:auto;font:14px/1.35 Arial,sans-serif}
+#birthdayStill::backdrop{background:#1f211c}
+#birthdayStill [hidden]{display:none!important}
+#birthdayStill .bd-page{margin:auto;width:min(100%,1260px);min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.2vh,23px);padding: max(15px,env(safe-area-inset-top)) max(16px,4vw,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) max(16px,4vw,env(safe-area-inset-left))}
+#birthdayStill header,#birthdayStill footer,#birthdayStill .bd-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#birthdayStill header{padding-bottom:12px;border-bottom:1px solid #bcc4b5}
+#birthdayStill header>div{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+#birthdayStill header strong{font-weight:900;letter-spacing:-.05em;font-size:22px}
+#bdayMode{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+#birthdayStill h2{font:500 clamp(28px,4.7vw,60px)/1.08 Georgia,serif;margin:0;letter-spacing:-.04em}
+#birthdayStill button,#birthdayStill select{color:inherit;min-height:44px;padding:10px 15px;border:1px solid #97a18d;border-radius:4px;font:600 14px/1.3 Arial,sans-serif;cursor:pointer;background:transparent;touch-action:manipulation}
+#birthdayStill button:disabled{opacity:.4;cursor:default}
+#birthdayStill :focus-visible{outline:3px solid #8ea669;outline-offset:3px}
+#birthdayStill #bdayClose{border:none;padding-right:2px}
+#birthdayStill #bdayLight{background:#314a32;border-color:#314a32;color:#fff}
+#bdayView{position:relative;isolation:isolate;overflow:hidden;width:100%;height:clamp(240px,60vh,615px);height:clamp(240px,60dvh,615px);max-height:79vw;background:#dadacd}
+#birthdayStill[data-room="2"] #bdayView{background:#1f2024}
+#bdayStage{position:absolute;left:50%;top:50%;transform:translate(-50%,-51%);aspect-ratio:1365/900;pointer-events:none}
+#bdayScene{display:block;width:100%;height:100%;object-fit:fill;user-select:none}
+#bdayMessage{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);background:#221c13ed;color:#ffe6ad;padding:10px 18px;max-width:98%;width:max-content;pointer-events:none;font:500 clamp(16px,2.4vw,25px)/1.35 Georgia,serif;text-align:center;border-radius:3px}
+#bdayMessage:empty{display:none}
+#birthdayStill #bdayCake{position:absolute;inset:42% 42% 32% 42%;width:16%;height:26%;pointer-events:auto;min-height:0;cursor:pointer;margin:0;border:0;background:none;padding:0}
+#bdayStage .bd-glow{position:absolute;inset:19% 28% 15%;background:radial-gradient(ellipse at 50% 43%,#ffc35a62,transparent 63%);mix-blend-mode:screen;opacity:0;transition:opacity .32s}
+#bdayView.lit .bd-glow{opacity:1}
+#bdayCake i{display:none;position:absolute;width:5.2%;height:10%;border-radius:60% 40% 50% 50% / 80% 70% 30% 22%;box-shadow:0 0 9px #ffaf2b,0 0 27px 5px #ffa22a9c;transform-origin:50% 100%;background:linear-gradient(#ffc146,#fff8c3 78%,#ffa000)}
+#bdayView.lit #bdayCake i{display:block}
+#bdayCake i:nth-child(1){left:27.9%;top:8%}
+#bdayCake i:nth-child(2){left:28.8%;top:9.8%}
+#bdayCake i:nth-child(3){left:55.2%;top:7.2%}
+#bdayCake i:nth-child(4){left:54.6%;top:7.6%}
+#bdayCake i:nth-child(5){left:70.5%;top:9.3%}
+#bdayView .bd-paper{position:absolute;top:-10px;width:6px;height:10px;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  #bdayView.lit #bdayCake i{animation:bd-flicker .46s ease-in-out infinite alternate}
+  #bdayView.lit #bdayCake i:nth-child(even){animation-delay:-.27s}
+  @keyframes bd-flicker{to{transform:scaleY(.86) rotate(6deg)}}
+}
+@media(max-width:650px){
+  #birthdayIntro .birthday-copy{min-width:0}
+  #birthdayIntro .birthday-copy h2{font-size:clamp(32px,10vw,49px)}
+  #birthdayIntro #birthdayLightOpen,#birthdayIntro #birthdayOpen{display:block;width:100%;margin:10px 0}
+  #birthdayStill .bd-page{justify-content:flex-start}
+  #birthdayStill header>div{flex-direction:column;gap:1px}
+  #birthdayStill header{padding-bottom:6px}
+  #birthdayStill .bd-title{gap:8px}
+  #birthdayStill select{width:100%}
+  #birthdayStill button,#birthdayStill select{font-size:13px;padding:9px 7px}
+  #birthdayStill #bdayView{max-height:94vw;height:clamp(220px,54dvh,450px)}
+  #birthdayStill footer{gap:8px}
+  #birthdayStill #bdayLight{order:-1;width:100%}
+  #birthdayStill footer button:not(#bdayLight){flex:1}
+  #birthdayStill h2{font-size:32px}
+  #rayanWalk3D .walk-head{flex-wrap:wrap;gap:6px}
+  #rayanWalk3D .walk-actions{max-width:none;width:100%;justify-content:flex-start}
+  #rayanWalk3D .walk-actions select{flex:1 1 100%;width:auto;max-width:100%;min-height:36px}
+  #rayanWalk3D .walk-actions button{flex:1 1 auto;min-height:36px}
+  #rayanWalk3D .walk-foot{flex-wrap:wrap;padding-bottom:max(9px,env(safe-area-inset-bottom))}
+}
+@media(max-height:490px) and (orientation:landscape){
+  #birthdayStill .bd-page{gap:6px;position:relative;justify-content:flex-start;padding-block:4px}
+  #birthdayStill header{position:absolute;top:4px;right:4vw;border:none}
+  #birthdayStill header>div{display:none}
+  #birthdayStill .bd-title{margin-right:90px;flex-wrap:nowrap}
+  #birthdayStill h2{font-size:21px}
+  #birthdayStill select{width:auto;font-size:12px}
+  #birthdayStill #bdayView{height:calc(100dvh - 112px);min-height:160px}
+  #birthdayStill #bdayLight{order:0;width:auto}
+}
