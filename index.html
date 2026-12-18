@@ -149,7 +149,7 @@
 }
 #gate input:focus-visible,#gate button:focus-visible{outline:2px solid #a7d650;outline-offset:3px}
 </style>
-<link rel="stylesheet" href="assets/birthday.css"/>
+<link rel="stylesheet" href="assets/birthday.css?v=20261220"/>
 </head>
 <body>
 <div id="grain"></div><button aria-label="Switch language" class="language-toggle" id="languageToggle" type="button">中文</button>
@@ -166,16 +166,16 @@
 <div class="subtitle">SAME KID, DIFFERENT WORLD</div>
 <div class="ticket-line"></div>
 <div class="gate-meta">
-<span id="scheduleText">27 SEP 2026 · 19:00–23:30 CST · PRIVATE VIEW</span>
+<span id="scheduleText">20 DEC 2026 · 00:00–24:00 · BEIJING (UTC+8)</span>
 <span>ADMIT ONE</span>
 </div>
 <form autocomplete="off" class="access-form" id="accessForm">
 <label data-en="INVITATION / ACCESS CODE" data-zh="邀请函 / 入场密码" for="accessCode">INVITATION / ACCESS CODE</label>
 <div class="access-row">
-<input aria-label="Access code" data-ph-en="RAY-••••-•••" data-ph-zh="输入入场密码" id="accessCode" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" placeholder="RAY-••••-•••" type="password"/>
+<input aria-label="Access code" data-ph-en="••••-••••-••••" data-ph-zh="输入入场密码" id="accessCode" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" placeholder="••••-••••-••••" type="password"/>
 <button data-en="VALIDATE" data-zh="验证入场" type="submit">VALIDATE</button>
 </div>
-<p class="gate-message" data-en="Present the code printed on your invitation." data-zh="请输入邀请函上的入场密码。" id="gateMessage">Present the code printed on your invitation.</p>
+<p class="gate-message" data-en="Present the code printed on your invitation." data-zh="请输入邀请函上的入场密码。" aria-live="polite" id="gateMessage">Present the code printed on your invitation.</p>
 </form>
 <div class="gate-actions">
 <button class="text-button" data-en="VIEW EXHIBITION ARCHIVE" data-zh="查看展览档案" id="viewArchive" type="button">VIEW EXHIBITION ARCHIVE</button>
@@ -367,7 +367,7 @@
 <button class="museum-button light" data-en="SAVE DIGITAL TICKET" data-zh="保存电子纪念票" id="downloadTicket">SAVE DIGITAL TICKET</button>
 <button class="museum-button ghost" data-en="REVISIT EXHIBITION" data-zh="重新参观" id="restartTour">REVISIT EXHIBITION</button>
 <a class="museum-button ghost inline-link" href="archive.html">VIEW ARCHIVE</a>
-<a class="museum-button ghost inline-link" href="opening-night.html">OPENING NIGHT</a>
+<a class="museum-button ghost inline-link" href="opening-night.html" data-en="BIRTHDAY PROGRAM" data-zh="生日展日程">BIRTHDAY PROGRAM</a>
 </div>
 <p class="fineprint">One character. Many worlds. One exhibition.</p>
 <div class="museum-credit">RAYAN ONLINE MUSEUM · EXHIBITION ID RYN/0922/2026 · PRIVATE EDITION</div>
@@ -404,7 +404,7 @@
 </div>
 </main>
 <script src="assets/shared-config.js"></script>
-<script src="assets/app.js?v=20260929c"></script><script src="assets/v6.js?v=20260929c"></script>
+<script src="assets/app.js?v=20261220"></script><script src="assets/v6.js?v=20260929c"></script>
 <script src="assets/photo-data-a.js"></script><script src="assets/photo-data-b.js"></script><script src="assets/photo-data-c.js"></script><script src="assets/photo-data-d.js"></script><script src="assets/photo-loader.js"></script>
 <dialog id="immersiveMuseum" aria-labelledby="imTitle">
 <div class="im-shell">
@@ -1035,6 +1035,6 @@ q('worldOpen').addEventListener('click',()=>window.rayanOpen3D('world'));q('worl
 d.addEventListener('cancel',e=>{e.preventDefault();if(!detail.hidden)closeDetail();else if(photoMode)photoToggle(false);else close(room);});
 })();
 </script>
-<script src="assets/birthday.js"></script>
+<script src="assets/birthday.js?v=20261220"></script>
 </body>
 </html>

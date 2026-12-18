@@ -1,5 +1,7 @@
 /* Birthday special: room views for browsers with WebGL disabled. */
-#gate.bd-ticket #scheduleText{display:none}
+#gate #scheduleText{white-space:pre-line;line-height:1.65}
+#gate .gate-message{line-height:1.5;font-size:14px}
+#gate.bd-ticket .serial{letter-spacing:.08em}
 #birthdayIntro{scroll-margin-top:62px}
 #birthdayIntro #birthdayLightOpen{color:#303f2c;border:1px solid #819174;background:transparent;margin-left:8px}
 #birthdayStill{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;border:0;padding:0;color:#253127;background:#f6f5ee;overflow:auto;font:14px/1.35 Arial,sans-serif}
@@ -49,6 +51,7 @@
   #birthdayStill .bd-title{gap:8px}
   #birthdayStill select{width:100%}
   #birthdayStill button,#birthdayStill select{font-size:13px;padding:9px 7px}
+  #birthdayStill[data-room="1"] #bdayView{max-height:65vw}
   #birthdayStill #bdayView{max-height:94vw;height:clamp(220px,54dvh,450px)}
   #birthdayStill footer{gap:8px}
   #birthdayStill #bdayLight{order:-1;width:100%}
