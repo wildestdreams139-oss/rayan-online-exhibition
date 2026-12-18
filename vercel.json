@@ -1,4 +1,6 @@
 {
+  "buildCommand": "python3 scripts/build-vercel.py",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [

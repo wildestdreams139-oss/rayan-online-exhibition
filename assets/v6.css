@@ -108,3 +108,39 @@
   .checkin-actions .museum-button{flex:1 1 100%}
   .exit-card h2{font-size:clamp(64px,22vw,108px)}
 }
+
+/* Keep the whole ticket, including its submit button, inside a phone viewport. */
+#gate{grid-template-columns:minmax(0,1fr)}
+#gate .gate-shell,#gate .gate-card,#gate .access-form,#gate .access-row{min-width:0;max-width:100%}
+#gate .access-row input{flex:1 1 0;width:0;min-width:0}
+#gate .access-row button{flex:none;white-space:nowrap;min-height:44px}
+#gate .gate-card{overflow-wrap:anywhere}
+#gate .museum-mark{flex:none}
+@media(max-width:900px){
+  #gate .gate-shell{grid-template-columns:minmax(0,1fr);width:min(100%,560px)}
+}
+@media(max-width:640px){
+  #gate{padding: max(74px,calc(env(safe-area-inset-top) + 58px)) max(14px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+  #gate .gate-card{padding:28px clamp(15px,5vw,24px)}
+  #gate h1{font-size:clamp(45px,15vw,88px);line-height:.9;margin:24px 0 10px}
+  #gate .subtitle{font-size:clamp(12px,4vw,20px);letter-spacing:.105em;line-height:1.4}
+  #gate .gate-identity{gap:10px}
+  #gate .museum-mark{width:34px;height:34px}
+  #gate .eyebrow{font-size:9px;line-height:1.55;letter-spacing:.12em}
+  #gate .gate-meta{font-size:10px;gap:8px}
+  #gate .access-form{margin-top:25px}
+  #gate .access-row{gap:10px}
+  #gate .access-row input{font-size:16px;letter-spacing:.09em}
+  #gate .access-row button{font-size:10px;padding:0 2px;letter-spacing:.08em}
+  #gate .serial{font-size:9px;white-space:normal;letter-spacing:.07em}
+}
+/* Leave the map accessible beside the fixed language switch. */
+#museum .topbar{padding-right:max(86px,calc(env(safe-area-inset-right) + 72px))}
+@media(max-width:640px){
+  #museum .topbar{padding-left:12px;padding-right:72px;gap:6px}
+  #museum .top-actions{gap:4px}
+  #museum .icon-button{white-space:nowrap;padding:8px 6px;font-size:10px}
+}
+@media(max-width:490px){
+  #museum .brand{font-size:0;gap:0;letter-spacing:0}
+}
