@@ -137,7 +137,6 @@ function openMuseum(){
   renderPassport();
   initObserversOnce();
 }
-if(session.get('rayanAccess') && currentGuest()) openMuseum();
 
 function stampVisitor(guest){
   $('#visitorName').textContent=guest.name;
@@ -460,3 +459,6 @@ $$('.fragment').forEach(btn=>btn.addEventListener('click',()=>{
 }));
 
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeLightbox(); closeMap(); closePassport(); } });
+
+// Restore only after the gallery handlers, passport and observers are initialized.
+if(session.get('rayanAccess') && currentGuest()) openMuseum();
